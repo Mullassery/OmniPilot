@@ -51,7 +51,7 @@ class MockActuator(AdbActuator):
             ),
         )
         # get_driver(ctx) returns a cached `_active_driver` when present
-        # (artemis/drivers/factory.py), the established test seam.
+        # (omnipilot/drivers/factory.py), the established test seam.
         ctx._active_driver = driver
         super().__init__(ctx)
         self.driver = driver

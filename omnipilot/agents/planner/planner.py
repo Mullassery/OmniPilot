@@ -61,7 +61,7 @@ logger = get_logger(__name__)
 def validate_plan_format(content: str) -> tuple[bool, str]:
     """Validates a freshly written plan against the machine-channel grammar.
 
-    Single-sourced from :mod:`artemis.utils.plan_grammar`: any status character
+    Single-sourced from :mod:`omnipilot.utils.plan_grammar`: any status character
     the grammar accepts (including in-progress ``[/]``) is legal here too, so
     the Planner can never reject a line the rest of the harness would parse.
     """

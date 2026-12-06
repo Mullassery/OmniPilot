@@ -37,7 +37,7 @@ async def test_object_detection_trace():
 
     # Mock the internal function called by the tool
     with patch(
-        "artemis.tools.object_detection_tool._run_object_detection",
+        "omnipilot.tools.object_detection_tool._run_object_detection",
         AsyncMock(return_value="{}"),
     ) as mock_run:
         # We need to handle the fact that ainvoke might fail if LangChain internals are not fully mocked.

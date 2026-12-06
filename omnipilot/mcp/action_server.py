@@ -78,7 +78,7 @@ def build_action_server(actuator: Actuator, name: str = "artemis_actions") -> Fa
 
     # --- Device actions (registered only when implemented) ---------------------------
     # Declarations and argument conversion both come from the canonical manifest
-    # (artemis/mcp/action_specs.py); this server contributes only the transport
+    # (omnipilot/mcp/action_specs.py); this server contributes only the transport
     # wrapping, so the served schema cannot drift from the manifest.
 
     for spec in wire_dialects():

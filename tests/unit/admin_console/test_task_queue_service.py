@@ -38,7 +38,7 @@ def clean_state(tmp_path, monkeypatch):
     isolated_lock_dir = tmp_path / "device-locks"
     isolated_lock_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(
-        "artemis.runtime.device_lock.get_temp_dir",
+        "omnipilot.runtime.device_lock.get_temp_dir",
         lambda _subfolder=None: isolated_lock_dir,
     )
     state_module = importlib.import_module("apps.admin_console.core.state")
@@ -49,7 +49,7 @@ def clean_state(tmp_path, monkeypatch):
     # cancel path has its own tests in test_graceful_stop_and_recovery.py.
     monkeypatch.setenv("ARTEMIS_CANCEL_GRACE_SECONDS", "0")
     monkeypatch.setattr(
-        "artemis.runtime.cancel_requests.get_temp_dir",
+        "omnipilot.runtime.cancel_requests.get_temp_dir",
         lambda _subfolder=None: isolated_lock_dir,
     )
     state.clear_queue()
@@ -112,7 +112,7 @@ async def test_enqueued_task_keeps_its_adb_endpoint_snapshot():
             return_value=original,
         ),
         patch(
-            "artemis.runtime.device_pool.device_pool.select_device_async",
+            "omnipilot.runtime.device_pool.device_pool.select_device_async",
             return_value="emulator-5554",
         ),
     ):
@@ -230,7 +230,7 @@ async def test_queue_worker_execution_lifecycle():
         patch("apps.admin_console.services.task_queue_service.session_repo") as mock_repo,
         patch("apps.admin_console.services.task_queue_service.media_service"),
         patch(
-            "artemis.runtime.device_pool.device_pool.select_device_async",
+            "omnipilot.runtime.device_pool.device_pool.select_device_async",
             return_value="emulator-5554",
         ),
     ):
@@ -276,7 +276,7 @@ async def test_queue_worker_cmd_construction():
         patch("apps.admin_console.services.task_queue_service.session_repo") as mock_repo,
         patch("apps.admin_console.services.task_queue_service.media_service"),
         patch(
-            "artemis.runtime.device_pool.device_pool.select_device_async",
+            "omnipilot.runtime.device_pool.device_pool.select_device_async",
             return_value="emulator-5554",
         ),
     ):
@@ -445,7 +445,7 @@ def test_stop_tasks_terminates_external_global_owner_and_preserves_local_waiter(
         patch(
             "apps.admin_console.services.task_queue_service.session_repo.update_session_status"
         ) as update_status,
-        patch("artemis.runtime.trace_store.update_trace_status") as update_trace_status,
+        patch("omnipilot.runtime.trace_store.update_trace_status") as update_trace_status,
     ):
         assert task_queue_service.stop_tasks(clear_all=False) is True
 
@@ -594,7 +594,7 @@ async def test_cancel_task_triggers_next_pending_task():
         patch("apps.admin_console.services.task_queue_service.session_repo") as mock_repo,
         patch("apps.admin_console.services.task_queue_service.media_service"),
         patch(
-            "artemis.runtime.device_pool.device_pool.select_device_async",
+            "omnipilot.runtime.device_pool.device_pool.select_device_async",
             return_value="emulator-5554",
         ),
     ):
@@ -645,7 +645,7 @@ async def test_immediate_cancel_ignores_stale_ipc_and_runs_next_task():
         patch("apps.admin_console.services.task_queue_service.session_repo") as mock_repo,
         patch("apps.admin_console.services.task_queue_service.media_service"),
         patch(
-            "artemis.runtime.device_pool.device_pool.select_device_async",
+            "omnipilot.runtime.device_pool.device_pool.select_device_async",
             return_value="emulator-5554",
         ),
     ):
@@ -784,7 +784,7 @@ async def test_queue_worker_notifies_conversation():
         patch("mcp_server.notifiers.notify") as mock_notify,
         patch("apps.admin_console.services.task_queue_service.session_repo") as mock_repo,
         patch(
-            "artemis.runtime.device_pool.device_pool.try_list_devices_async",
+            "omnipilot.runtime.device_pool.device_pool.try_list_devices_async",
             new=AsyncMock(return_value=[]),
         ),
     ):
@@ -859,7 +859,7 @@ def test_stop_tasks_by_session_id_targets_correct_task_among_multiple():
         patch(
             "apps.admin_console.services.task_queue_service.session_repo.update_session_status"
         ) as update_status,
-        patch("artemis.runtime.trace_store.update_trace_status") as update_trace,
+        patch("omnipilot.runtime.trace_store.update_trace_status") as update_trace,
     ):
         # Explicitly stop session-b
         assert task_queue_service.stop_tasks(clear_all=False, session_id="session-b") is True
@@ -1072,7 +1072,7 @@ async def test_manual_stop_of_one_run_does_not_pollute_concurrent_run():
         assert ended_payloads["run-b"]["was_stopped_manually"] is False
 
         persisted = {
-            call.args[0]: call.args[1] for call in mock_repo.update_session_status.call_args_list
+            call.args[0]: call.args[1] for call in mock_repo.record_terminal_status.call_args_list
         }
         assert persisted.get("run-a") == "cancelled"
         assert persisted.get("run-b") == "completed"
@@ -1094,7 +1094,7 @@ async def test_enqueue_tasks_debounces_rapid_identical_submissions():
             return_value="ticket-456",
         ),
         patch(
-            "artemis.runtime.device_pool.device_pool.try_list_devices_async",
+            "omnipilot.runtime.device_pool.device_pool.try_list_devices_async",
             new=AsyncMock(return_value=[]),
         ),
         patch.object(TaskQueueService, "ensure_worker_running"),

@@ -33,9 +33,9 @@ def test_ipc_send_reconnects_and_retries_current_event(tmp_path):
     replacement_socket = MagicMock()
 
     with (
-        patch("artemis.data_engine.engine.read_ipc_port", return_value=49152),
+        patch("omnipilot.data_engine.engine.read_ipc_port", return_value=49152),
         patch(
-            "artemis.data_engine.engine.socket.create_connection",
+            "omnipilot.data_engine.engine.socket.create_connection",
             side_effect=[stale_socket, replacement_socket],
         ) as create_connection,
     ):
@@ -63,10 +63,10 @@ def test_ipc_connect_falls_back_to_refreshed_port_file(tmp_path):
     live_socket = MagicMock()
 
     with (
-        patch("artemis.data_engine.engine.read_ipc_port", return_value=49555),
-        patch("artemis.data_engine.engine.get_ipc_port_file", return_value=port_file),
+        patch("omnipilot.data_engine.engine.read_ipc_port", return_value=49555),
+        patch("omnipilot.data_engine.engine.get_ipc_port_file", return_value=port_file),
         patch(
-            "artemis.data_engine.engine.socket.create_connection",
+            "omnipilot.data_engine.engine.socket.create_connection",
             side_effect=[OSError("stale port"), live_socket],
         ) as create_connection,
     ):
@@ -86,10 +86,10 @@ def test_ipc_does_not_reconnect_after_engine_shutdown(tmp_path):
     connected_socket = MagicMock()
 
     with (
-        patch("artemis.data_engine.engine.read_ipc_port", return_value=49152),
-        patch("artemis.data_engine.engine.get_ipc_port_file", return_value=tmp_path / "none"),
+        patch("omnipilot.data_engine.engine.read_ipc_port", return_value=49152),
+        patch("omnipilot.data_engine.engine.get_ipc_port_file", return_value=tmp_path / "none"),
         patch(
-            "artemis.data_engine.engine.socket.create_connection",
+            "omnipilot.data_engine.engine.socket.create_connection",
             return_value=connected_socket,
         ) as create_connection,
     ):
@@ -110,10 +110,10 @@ def test_ipc_connection_failure_is_backed_off(tmp_path):
     mock_ctx.device = None
 
     with (
-        patch("artemis.data_engine.engine.read_ipc_port", return_value=49152),
-        patch("artemis.data_engine.engine.get_ipc_port_file", return_value=tmp_path / "none"),
+        patch("omnipilot.data_engine.engine.read_ipc_port", return_value=49152),
+        patch("omnipilot.data_engine.engine.get_ipc_port_file", return_value=tmp_path / "none"),
         patch(
-            "artemis.data_engine.engine.socket.create_connection",
+            "omnipilot.data_engine.engine.socket.create_connection",
             side_effect=TimeoutError("stale port"),
         ) as create_connection,
     ):

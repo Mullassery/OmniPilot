@@ -132,7 +132,7 @@ async def test_spawn_passes_attempt_id_to_checker(tmp_path):
         seen.update(k)
         await never.wait()
 
-    with patch("artemis.agents.checker.checker.run_checkpoint_check", side_effect=hang):
+    with patch("omnipilot.agents.checker.checker.run_checkpoint_check", side_effect=hang):
         await spawn_pending_checkpoints(ctx, _make_state(), anchor_step_id="step-7")
         await asyncio.sleep(0)
 
@@ -163,12 +163,12 @@ async def test_checker_entry_announces_attempt_with_trace_id(tmp_path):
 
     with (
         patch(
-            "artemis.agents.checker.checker._run_check_loop", AsyncMock(return_value=empty_report)
+            "omnipilot.agents.checker.checker._run_check_loop", AsyncMock(return_value=empty_report)
         ),
-        patch("artemis.agents.checker.checker.build_checker_tools", return_value=[]),
-        patch("artemis.agents.checker.checker._format_history", return_value=""),
+        patch("omnipilot.agents.checker.checker.build_checker_tools", return_value=[]),
+        patch("omnipilot.agents.checker.checker._format_history", return_value=""),
         patch(
-            "artemis.agents.checker.checker._capture_final_screen",
+            "omnipilot.agents.checker.checker._capture_final_screen",
             AsyncMock(return_value=(None, "")),
         ),
     ):
@@ -295,7 +295,7 @@ async def test_final_review_and_run_outcome_are_published(tmp_path):
             ),
         ]
     )
-    with patch("artemis.graph.graph.run_final_check", AsyncMock(return_value=report)):
+    with patch("omnipilot.graph.graph.run_final_check", AsyncMock(return_value=report)):
         update = await exit_settlement_node(_make_state(), ctx)
 
     assert update["exit_settlement_route"] == "end"
@@ -336,7 +336,7 @@ async def test_final_review_bounce_back_publishes_continue_route(tmp_path):
         ],
         unmet_subgoals=[GOAL_TEXT],
     )
-    with patch("artemis.graph.graph.run_final_check", AsyncMock(return_value=report)):
+    with patch("omnipilot.graph.graph.run_final_check", AsyncMock(return_value=report)):
         update = await exit_settlement_node(_make_state(), ctx)
 
     assert update["exit_settlement_route"] == "continue"

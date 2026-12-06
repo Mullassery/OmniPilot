@@ -79,7 +79,7 @@ async def test_task_that_never_acquires_queue_does_not_create_trace_session():
     agent._prepare_tracing = MagicMock()
 
     with patch(
-        "artemis.runtime.DeviceExecutionLock.acquire",
+        "omnipilot.runtime.DeviceExecutionLock.acquire",
         side_effect=DeviceBusyError("queue cancelled"),
     ):
         with pytest.raises(DeviceBusyError, match="queue cancelled"):
@@ -133,7 +133,7 @@ async def test_agent_inherits_session_id_from_env_and_propagates_to_tracing(monk
 
     context = MagicMock()
     context.device = None
-    with patch("artemis.sdk.agent.DataEngine") as mock_data_engine_cls:
+    with patch("omnipilot.sdk.agent.DataEngine") as mock_data_engine_cls:
         mock_data_engine = MagicMock()
         mock_data_engine_cls.return_value = mock_data_engine
 

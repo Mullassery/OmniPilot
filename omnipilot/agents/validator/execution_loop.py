@@ -26,7 +26,7 @@ emitted in the turn:
   bars); the Operator owns the risk. The first failure aborts the rest.
 
 Either way, a failure does not spawn a repair agent. The loop opens an
-*execution incident* (:mod:`artemis.agents.validator.incidents`) that rides in
+*execution incident* (:mod:`omnipilot.agents.validator.incidents`) that rides in
 graph state and in the step's execution report, and the Operator resolves it
 on its next turn with the live screen in front of it.
 

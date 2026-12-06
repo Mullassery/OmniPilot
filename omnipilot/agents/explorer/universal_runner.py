@@ -14,7 +14,7 @@
 
 """Universal (LangChain ChatModel) execution loop for the Explorer agent.
 
-Split out of ``artemis.agents.explorer.explorer``: the ``_run_universal``
+Split out of ``omnipilot.agents.explorer.explorer``: the ``_run_universal``
 reasoning loop, packaged as a mixin consumed by ``Explorer``.
 """
 

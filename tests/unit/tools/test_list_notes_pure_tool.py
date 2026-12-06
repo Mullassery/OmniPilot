@@ -84,7 +84,7 @@ async def test_list_notes_pure_callable_execution(mock_ctx, tmp_path):
 async def test_list_notes_pure_execution_failure(mock_ctx):
     """Verify error handling when list_notes_pure fails."""
     with patch(
-        "artemis.tools.scratchpad.list_notes_info",
+        "omnipilot.tools.scratchpad.list_notes_info",
         side_effect=RuntimeError("Disk failure"),
     ):
         result = await list_notes_pure.execute(ctx=mock_ctx)

@@ -19,7 +19,7 @@ to generate high-density, strictly objective visual state transition summaries.
 
 Scheduling (zero-blocking dispatch, bounded retry, bounded flush, step_id
 keying with tool_call_id aliases) lives in the shared
-:class:`artemis.memory.step_memory.StepMemoryService`; this class contributes
+:class:`omnipilot.memory.step_memory.StepMemoryService`; this class contributes
 only the visual-transition lens: red action-marker overlay on the BEFORE
 frame, the ``flash_summarizer.md`` neutral-wording contract, and versioned
 ``summary_status`` writes to the DataEngine.

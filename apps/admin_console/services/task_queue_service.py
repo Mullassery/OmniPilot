@@ -534,7 +534,7 @@ class TaskQueueService:
         cmd = [
             sys.executable,
             "-m",
-            "artemis.main",
+            "omnipilot.main",
             goal,
             "--profile",
             profile,
@@ -653,7 +653,7 @@ class TaskQueueService:
             manual_stop,
         )
         if should_persist:
-            if session_repo.update_session_status(sess_id, new_status, time.time()):
+            if session_repo.record_terminal_status(sess_id, new_status, time.time()):
                 print(f"[QueueWorker] Updated session {sess_id} status to '{new_status}'")
             else:
                 # The DB row is the fallback MCP pollers reconcile

@@ -68,7 +68,7 @@ async def test_operator_node_fast_path():
     mock_llm.bind_tools.return_value = mock_llm  # Allow chaining
 
     # Patch dependencies
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(mock_ctx, transcript_config=LEGACY_TRANSCRIPT)
         node_update = await node(mock_state)
 
@@ -383,7 +383,7 @@ async def test_operator_node_multiple_actions():
     mock_llm.ainvoke = AsyncMock(return_value=mock_response)
     mock_llm.bind_tools.return_value = mock_llm
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(mock_ctx, transcript_config=LEGACY_TRANSCRIPT)
         node_update = await node(mock_state)
 
@@ -435,7 +435,7 @@ async def test_operator_node_no_record_step():
     mock_llm.ainvoke = AsyncMock(return_value=mock_response)
     mock_llm.bind_tools.return_value = mock_llm
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(mock_ctx, transcript_config=LEGACY_TRANSCRIPT)
         node_update = await node(mock_state)
 
@@ -485,7 +485,7 @@ async def test_operator_dynamic_prompt():
     mock_llm.ainvoke.side_effect = mock_ainvoke
     mock_llm.bind_tools.return_value = mock_llm
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(
             mock_ctx, prompt_components=[MockComponent()], transcript_config=LEGACY_TRANSCRIPT
         )
@@ -616,9 +616,9 @@ async def test_operator_history_compression():
     mock_llm.bind_tools.return_value = mock_llm
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.OperatorNode._get_active_subgoal_hash",
+            "omnipilot.agents.operator.operator.OperatorNode._get_active_subgoal_hash",
             return_value=subgoal_current_hash,
         ),
         patch("pathlib.Path.exists", return_value=True),
@@ -682,9 +682,9 @@ async def test_operator_tracks_subagent_calls():
     mock_diagnoser_tool.ainvoke = AsyncMock(return_value="Diagnosis result")
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -780,9 +780,9 @@ async def test_operator_defer_action_for_gathering():
     mock_diagnoser_tool.func = None
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -977,9 +977,9 @@ async def test_operator_no_defer_for_note_updating():
     mock_update_note_tool.func = None
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -1073,9 +1073,9 @@ async def test_operator_defer_for_note_reading():
     mock_read_note_tool.func = None
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -1167,9 +1167,9 @@ async def test_operator_no_defer_for_note_appending():
     mock_append_note_tool.func = None
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -1259,9 +1259,9 @@ async def test_operator_background_tasks_prompt_injection():
             return [], None, None, False
 
         with (
-            patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+            patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
             patch(
-                "artemis.agents.operator.operator.OperatorNode._invoke_llm_loop",
+                "omnipilot.agents.operator.operator.OperatorNode._invoke_llm_loop",
                 side_effect=mock_invoke_llm_loop,
             ),
         ):
@@ -1330,9 +1330,9 @@ async def test_operator_tool_limit_exceeded_warning():
         return [], None, None, False
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.OperatorNode._invoke_llm_loop",
+            "omnipilot.agents.operator.operator.OperatorNode._invoke_llm_loop",
             side_effect=mock_invoke_llm_loop,
         ),
     ):
@@ -1394,7 +1394,7 @@ async def test_operator_fallback_function_call_parsing():
     mock_llm.ainvoke = AsyncMock(return_value=mock_response)
     mock_llm.bind_tools.return_value = mock_llm
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(mock_ctx, transcript_config=LEGACY_TRANSCRIPT)
         node_update = await node(mock_state)
 
@@ -1565,9 +1565,9 @@ async def test_operator_helper_tool_message_status_is_structural(result, expecte
     read_note_tool.func = None
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch(
-            "artemis.agents.operator.operator.trace_langchain_tool",
+            "omnipilot.agents.operator.operator.trace_langchain_tool",
             side_effect=lambda t, ctx: t,
         ),
     ):
@@ -1627,7 +1627,7 @@ async def test_operator_burst_limit_error_text_is_not_repeated_per_call():
     mock_llm.bind_tools.return_value = mock_llm
 
     with (
-        patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm),
+        patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm),
         patch.object(OperatorNode, "_max_burst_actions", return_value=4),
     ):
         node = OperatorNode(mock_ctx, transcript_config=LEGACY_TRANSCRIPT)

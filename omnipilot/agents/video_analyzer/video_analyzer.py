@@ -18,7 +18,7 @@ The execution engines live in sibling modules (``chunk_native``,
 ``audio_native``, ``universal_engine``, ``native_coordinator``,
 ``gemini_files``, ``universal_tools``) and resolve their patchable
 collaborators through THIS module's namespace, so existing
-``mock.patch("artemis.agents.video_analyzer.video_analyzer.<name>")``
+``mock.patch("omnipilot.agents.video_analyzer.video_analyzer.<name>")``
 targets keep working.  Keep the imports below in place even when the facade
 body no longer references them directly.
 """
@@ -102,7 +102,7 @@ async def _invoke_with_retry(operation, label: str, max_attempts: int = 3):
     """Retry side-effect-free model coordination calls using shared classification.
 
     Retry decisions come from ``classify_video_failure`` plus the shared
-    per-category policies in :mod:`artemis.llm.reliability` instead of ad-hoc
+    per-category policies in :mod:`omnipilot.llm.reliability` instead of ad-hoc
     status-code sets.  ``operation`` must be restartable from scratch: each
     retry re-invokes it and any partially accumulated result (e.g. consumed
     stream chunks) from the failed attempt is discarded, never surfaced as a

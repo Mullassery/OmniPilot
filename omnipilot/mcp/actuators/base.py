@@ -20,7 +20,7 @@ the canonical 0-1000 normalized coordinate space. It knows nothing about LangGra
 robot arm's motion planning) is a private detail behind this boundary.
 
 A backend advertises what it can do through :meth:`Actuator.capabilities` (names from
-``artemis.mcp.action_manifest.DEVICE_ACTIONS``) and may contribute tools nobody
+``omnipilot.mcp.action_manifest.DEVICE_ACTIONS``) and may contribute tools nobody
 anticipated through :meth:`Actuator.extensions`. ``validate_actuator`` in the manifest
 enforces the contract at session start.
 

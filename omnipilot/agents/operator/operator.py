@@ -906,7 +906,7 @@ class OperatorNode:
         current_step_num = len(steps) + 1
 
         # 5. Prepare Tools. Device-action shells come from the canonical manifest
-        # (artemis/mcp/action_specs.py) and are assembled against the installed
+        # (omnipilot/mcp/action_specs.py) and are assembled against the installed
         # actuator backend's capabilities: an action the backend does not implement
         # is simply never declared (and the prompt assembly drops its teaching
         # segments in lockstep).

@@ -14,7 +14,7 @@
 
 """Core framework primitives.
 
-Live submodules: ``artemis.core.tool_declaration`` and ``artemis.core.diagnostics``
+Live submodules: ``omnipilot.core.tool_declaration`` and ``omnipilot.core.diagnostics``
 (imported directly by module path by their consumers).
 """
 

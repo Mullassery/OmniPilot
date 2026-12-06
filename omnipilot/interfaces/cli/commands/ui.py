@@ -233,7 +233,7 @@ def load_session_reconciler() -> None:
     """Entry-layer assembly: arm stop_server()'s orphan-session cleanup.
 
     Importing the admin console session repository registers its reconciler
-    with ``artemis.runtime.server_lifecycle`` (inverted dependency: the base
+    with ``omnipilot.runtime.server_lifecycle`` (inverted dependency: the base
     runtime package never imports the application layer). Guarded so a broken
     or absent admin console install can never block stopping a server.
     """

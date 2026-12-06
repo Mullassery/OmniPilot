@@ -70,7 +70,7 @@ def test_announce_first_backend_reaches_every_sink(tmp_path, monkeypatch):
     engine = _engine()
     context = SimpleNamespace(data_engine=engine)
 
-    with patch("artemis.sdk.agent.publish_startup_progress") as progress:
+    with patch("omnipilot.sdk.agent.publish_startup_progress") as progress:
         agent._announce_hierarchy_backend(context, "sess-1", None, "helper", None)
 
     stage, message = progress.call_args.args[:2]
@@ -99,7 +99,7 @@ def test_announce_switch_is_a_warning_with_the_reason(tmp_path, monkeypatch):
     engine = _engine()
     context = SimpleNamespace(data_engine=engine)
 
-    with patch("artemis.sdk.agent.publish_startup_progress") as progress:
+    with patch("omnipilot.sdk.agent.publish_startup_progress") as progress:
         agent._announce_hierarchy_backend(
             context, "sess-1", "helper", "uiautomator", "HelperUnavailable: tunnel gone"
         )
@@ -121,7 +121,7 @@ def test_announce_survives_sink_failures(monkeypatch, tmp_path):
     agent = _agent_with(client)
     engine = _engine()
     engine.record_trace.side_effect = RuntimeError("db closed")
-    with patch("artemis.sdk.agent.publish_startup_progress", side_effect=OSError("no ipc")):
+    with patch("omnipilot.sdk.agent.publish_startup_progress", side_effect=OSError("no ipc")):
         agent._announce_hierarchy_backend(
             SimpleNamespace(data_engine=engine), "sess-1", None, "uiautomator", None
         )
@@ -141,7 +141,7 @@ async def test_connect_publishes_install_stage_and_registers_listener():
     context = SimpleNamespace(data_engine=engine)
 
     with (
-        patch("artemis.sdk.agent.publish_startup_progress") as progress,
+        patch("omnipilot.sdk.agent.publish_startup_progress") as progress,
         patch.object(trace_store, "update_trace_fields"),
     ):
         await agent._connect_screen_client(context, "sess-1")
@@ -164,7 +164,7 @@ async def test_connect_without_provisioning_client_takes_no_callback():
     plain.connect = MagicMock()  # signature without on_event
     agent = _agent_with(plain)
     with (
-        patch("artemis.sdk.agent.publish_startup_progress"),
+        patch("omnipilot.sdk.agent.publish_startup_progress"),
         patch.object(trace_store, "update_trace_fields"),
     ):
         await agent._connect_screen_client(SimpleNamespace(data_engine=None), "sess-1")
@@ -177,7 +177,7 @@ async def test_reused_agent_records_backend_changes_only_for_current_session():
     agent = _agent_with(client)
     context = SimpleNamespace(data_engine=None)
     with (
-        patch("artemis.sdk.agent.publish_startup_progress") as progress,
+        patch("omnipilot.sdk.agent.publish_startup_progress") as progress,
         patch.object(trace_store, "update_trace_fields"),
     ):
         await agent._connect_screen_client(context, "sess-1")
@@ -359,7 +359,7 @@ def test_doctor_row_suggests_preinstall_when_missing(monkeypatch):
     from omnipilot.interfaces.cli.commands import doctor
 
     with patch(
-        "artemis.runtime.helper_manager.helper_manager.status",
+        "omnipilot.runtime.helper_manager.helper_manager.status",
         return_value=_status(installed=False, reachable=False),
     ):
         row = doctor._helper_row([_adb_probe(["dev"])])
@@ -371,7 +371,7 @@ def test_doctor_row_suggests_preinstall_when_missing(monkeypatch):
 def test_doctor_row_ready_mentions_uninstall(monkeypatch):
     from omnipilot.interfaces.cli.commands import doctor
 
-    with patch("artemis.runtime.helper_manager.helper_manager.status", return_value=_status()):
+    with patch("omnipilot.runtime.helper_manager.helper_manager.status", return_value=_status()):
         row = doctor._helper_row([_adb_probe(["dev"])])
     assert row.status == "pass" and "v4 on dev" in row.summary
     assert "artemis helper uninstall --serial dev" in row.detail

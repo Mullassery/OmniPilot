@@ -17,7 +17,7 @@
 Extracted from ``video_analyzer.py`` as a pure structural split.  Patchable
 collaborators (``get_controller``, ``compress_video_for_api``, semaphores,
 LLM event recorders, ...) are looked up late through the facade module so
-``mock.patch("artemis.agents.video_analyzer.video_analyzer.<name>")`` targets
+``mock.patch("omnipilot.agents.video_analyzer.video_analyzer.<name>")`` targets
 keep working.  The sub-agent conversation itself lives in
 ``chunk_conversation``.
 """

@@ -14,7 +14,7 @@
 
 """Static tool declarations for the Explorer agent.
 
-Split out of ``artemis.agents.explorer.explorer`` as pure data:
+Split out of ``omnipilot.agents.explorer.explorer`` as pure data:
 ``UNIVERSAL_EXPLORER_TOOLS`` (OpenAI-style dict schemas for the universal
 LangChain path) and ``NATIVE_EXPLORER_TOOL_DECLARATIONS`` (google-genai
 ``FunctionDeclaration`` objects for the native Gemini path).

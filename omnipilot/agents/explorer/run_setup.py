@@ -14,7 +14,7 @@
 
 """Setup phases of ``Explorer.run``.
 
-Split out of ``artemis.agents.explorer.explorer``: the flash-tier one-shot
+Split out of ``omnipilot.agents.explorer.explorer``: the flash-tier one-shot
 detection path, the per-run screen loading shared by every tier (image record
 resolution, screen dimensions, fused hierarchy, in-memory screen index) and
 the named preparation phases executed before a reasoning loop (image pool,

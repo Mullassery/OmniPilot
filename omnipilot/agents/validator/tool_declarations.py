@@ -14,7 +14,7 @@
 
 """Universal Tool Declarations and Execution Results for Artemis.
 
-Execution itself lives in :class:`artemis.mcp.action_executor.McpActionExecutor`
+Execution itself lives in :class:`omnipilot.mcp.action_executor.McpActionExecutor`
 (Flash) and the Validator's action session (Pro); this module keeps the shared
 result envelope, the observation helpers both use, and the tool declarations.
 """
@@ -172,7 +172,7 @@ async def capture_screenshot_and_parse_ui(
 ) -> tuple[str | None, bytes | None, str | None]:
     """Captures screenshot and parses fused XML tree after optional screen settling delay.
 
-    Thin adapter over :func:`artemis.mcp.observation.observe` that adds the LangGraph
+    Thin adapter over :func:`omnipilot.mcp.observation.observe` that adds the LangGraph
     ``State`` write-back (indexed points/elements) the agents rely on.
     """
     obs, screenshot_bytes = await observe(ctx, controller, settle_ms=0 if skip_settling else 400)
@@ -227,7 +227,7 @@ def normalize_coordinate_target(target: Any) -> int | list[int] | Any:
 
 
 # Device-action declarations are generated from the canonical manifest
-# (artemis/mcp/action_specs.py); the historical constant names remain the public API.
+# (omnipilot/mcp/action_specs.py); the historical constant names remain the public API.
 CLICK_TOOL = tool_declaration("click")
 
 CLICK_SEQUENCE_TOOL = tool_declaration("click_sequence")
@@ -298,7 +298,7 @@ REPORT_TASK_STATUS_TOOL = ToolDeclaration(
     },
 )
 
-# Same contract as the Operator's LangChain tool (artemis/tools/explorer_tool.py):
+# Same contract as the Operator's LangChain tool (omnipilot/tools/explorer_tool.py):
 # the Explorer tier is a user setting, so no tier argument is exposed here.
 ASK_EXPLORER_TOOL = ToolDeclaration(
     name=ASK_EXPLORER_TOOL_NAME,

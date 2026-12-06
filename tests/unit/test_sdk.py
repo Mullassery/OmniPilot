@@ -51,7 +51,7 @@ class FakeTransport:
 def test_full_runtime_reexports_thin_client_types():
     assert OmniPilotClient is ThinOmniPilotClient
     assert TaskResult is ThinTaskResult
-    assert artemis.OmniPilotClient is ThinOmniPilotClient
+    assert omnipilot.OmniPilotClient is ThinOmniPilotClient
 
 
 def test_legacy_constructor_settings_are_remote_defaults():

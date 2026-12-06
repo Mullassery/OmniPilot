@@ -27,9 +27,9 @@ from omnipilot.graph.state import State
 
 async def _run_perception(ctx, payload):
     with (
-        patch("artemis.graph.perception.is_ocr_configured", return_value=False),
-        patch("artemis.graph.perception.UnifiedMobileController") as controller_cls,
-        patch("artemis.graph.perception._check_injected_instruction_file", return_value=payload),
+        patch("omnipilot.graph.perception.is_ocr_configured", return_value=False),
+        patch("omnipilot.graph.perception.UnifiedMobileController") as controller_cls,
+        patch("omnipilot.graph.perception._check_injected_instruction_file", return_value=payload),
     ):
         device_data = MagicMock()
         device_data.width = 1080

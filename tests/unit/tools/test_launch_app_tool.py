@@ -83,12 +83,12 @@ async def test_launch_app_direct_execution_with_ctx(mock_ctx):
     """Verify direct execution with ArtemisContext."""
     with (
         patch(
-            "artemis.tools.mobile.launch_app.find_package",
+            "omnipilot.tools.mobile.launch_app.find_package",
             new_callable=AsyncMock,
             return_value="com.example.myapp",
         ) as mock_find,
         patch(
-            "artemis.tools.mobile.launch_app.launch_app_with_retries",
+            "omnipilot.tools.mobile.launch_app.launch_app_with_retries",
             new_callable=AsyncMock,
             return_value=(True, None),
         ) as mock_launch,
@@ -103,7 +103,7 @@ async def test_launch_app_direct_execution_with_ctx(mock_ctx):
 async def test_launch_app_package_not_found(mock_ctx):
     """Verify outcome when package is not found."""
     with patch(
-        "artemis.tools.mobile.launch_app.find_package",
+        "omnipilot.tools.mobile.launch_app.find_package",
         new_callable=AsyncMock,
         return_value=None,
     ):
@@ -116,12 +116,12 @@ async def test_launch_app_execution_failure(mock_ctx):
     """Verify outcome when launch_app_with_retries fails."""
     with (
         patch(
-            "artemis.tools.mobile.launch_app.find_package",
+            "omnipilot.tools.mobile.launch_app.find_package",
             new_callable=AsyncMock,
             return_value="com.example.failapp",
         ),
         patch(
-            "artemis.tools.mobile.launch_app.launch_app_with_retries",
+            "omnipilot.tools.mobile.launch_app.launch_app_with_retries",
             new_callable=AsyncMock,
             return_value=(False, "App crashed on startup"),
         ),
@@ -135,12 +135,12 @@ async def test_launch_app_with_state_command(mock_ctx, mock_state):
     """Verify LaunchAppTool returns ToolMessage when state is provided."""
     with (
         patch(
-            "artemis.tools.mobile.launch_app.find_package",
+            "omnipilot.tools.mobile.launch_app.find_package",
             new_callable=AsyncMock,
             return_value="com.example.stateapp",
         ),
         patch(
-            "artemis.tools.mobile.launch_app.launch_app_with_retries",
+            "omnipilot.tools.mobile.launch_app.launch_app_with_retries",
             new_callable=AsyncMock,
             return_value=(True, None),
         ),
@@ -181,12 +181,12 @@ async def test_get_launch_app_tool_langchain_ainvoke(mock_ctx):
 
     with (
         patch(
-            "artemis.tools.mobile.launch_app.find_package",
+            "omnipilot.tools.mobile.launch_app.find_package",
             new_callable=AsyncMock,
             return_value="com.example.ainvoke",
         ),
         patch(
-            "artemis.tools.mobile.launch_app.launch_app_with_retries",
+            "omnipilot.tools.mobile.launch_app.launch_app_with_retries",
             new_callable=AsyncMock,
             return_value=(True, None),
         ),

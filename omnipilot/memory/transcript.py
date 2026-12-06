@@ -24,7 +24,7 @@ Messages are organized into four regions:
   (tool_calls and native thinking preserved by reference), the in-turn
   ToolMessages, and the turn's result message (every turn on the Pro path;
   only when an action failed on the Flash path). The
-  scrub edge (:class:`~artemis.agents.flash.context_compressor.ScrubEdgeCompressor`)
+  scrub edge (:class:`~omnipilot.agents.flash.context_compressor.ScrubEdgeCompressor`)
   has two depths: a shallow text edge (UI list, plan recitation and ephemeral
   per-turn blocks leave as soon as a newer observation exists) and a
   screenshot edge that follows the occupancy tier (relaxed below the start
@@ -351,7 +351,7 @@ class TranscriptLedger:
         self._step_keys: dict[int, str] = {}
 
         # Imported here, not at module level: context_compressor imports
-        # artemis.memory.step_memory, so a top-level import forms a cycle
+        # omnipilot.memory.step_memory, so a top-level import forms a cycle
         # whose failure depends on which side is imported first.
         from omnipilot.agents.flash.context_compressor import ScrubEdgeCompressor
 

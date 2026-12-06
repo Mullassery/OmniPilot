@@ -80,10 +80,10 @@ async def test_run_task_applies_pro_tuning_to_agent_config(
     monkeypatch.setattr(bg, "notify", MagicMock())
 
     with (
-        patch("artemis.sdk.builders.Builders", fake_builders),
-        patch("artemis.sdk.Agent", return_value=fake_agent),
-        patch("artemis.sdk.types.AgentProfile", MagicMock()),
-        patch("artemis.config.initialize_llm_config", return_value=MagicMock()),
+        patch("omnipilot.sdk.builders.Builders", fake_builders),
+        patch("omnipilot.sdk.Agent", return_value=fake_agent),
+        patch("omnipilot.sdk.types.AgentProfile", MagicMock()),
+        patch("omnipilot.config.initialize_llm_config", return_value=MagicMock()),
     ):
         await bg.run_task(
             trace_id=trace_id,

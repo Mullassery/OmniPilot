@@ -25,7 +25,7 @@ def test_get_controller_reuses_context_scoped_controller():
     controller = object.__new__(UnifiedMobileController)
 
     with patch(
-        "artemis.controllers.controller_factory.create_device_controller",
+        "omnipilot.controllers.controller_factory.create_device_controller",
         return_value=controller,
     ) as create:
         assert get_controller(ctx) is controller

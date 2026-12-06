@@ -104,7 +104,7 @@ async def test_run_universal_explorer_success(mock_context, tmp_path):
     mock_llm.bind_tools.return_value = mock_bound
 
     with patch(
-        "artemis.agents.explorer.universal_runner.get_llm",
+        "omnipilot.agents.explorer.universal_runner.get_llm",
         return_value=mock_llm,
     ):
         mock_state = Mock(spec=State)

@@ -126,7 +126,7 @@ class Settings(BaseSettings):
     ARTEMIS_DEFAULT_MODEL: str = Field(default=DEFAULT_MODEL)
 
     # Explorer Tool Settings (the tier itself is configured in artemis.jsonc or
-    # via ARTEMIS_EXPLORER_VERSION; see artemis.config.agent.ExplorerConfig)
+    # via ARTEMIS_EXPLORER_VERSION; see omnipilot.config.agent.ExplorerConfig)
     EXPLORER_CACHING: bool | None = Field(
         default=None,
         description=(

@@ -21,7 +21,7 @@ from omnipilot import resources
 
 
 def test_public_version_comes_from_distribution_metadata():
-    assert artemis.__version__ == version("artemis")
+    assert omnipilot.__version__ == version("omnipilot")
 
 
 def test_source_tree_contains_complete_release_resources():

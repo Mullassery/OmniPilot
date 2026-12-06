@@ -21,13 +21,13 @@ import pytest
 from omnipilot.runtime.device_lock import DeviceExecutionLock
 from omnipilot.runtime.device_pool import DevicePool, DeviceStatus
 
-device_pool_module = importlib.import_module("artemis.runtime.device_pool")
+device_pool_module = importlib.import_module("omnipilot.runtime.device_pool")
 
 
 @pytest.fixture(autouse=True)
 def isolated_lock_directory(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "artemis.runtime.device_lock.get_temp_dir",
+        "omnipilot.runtime.device_lock.get_temp_dir",
         lambda _name: tmp_path,
     )
 

@@ -16,13 +16,13 @@
 
 The implementation is split by responsibility:
 
-- :mod:`artemis.agents.validator.execution_loop` -- per-turn loop
+- :mod:`omnipilot.agents.validator.execution_loop` -- per-turn loop
   orchestration, screenshot/trace bookkeeping, failure-repair handling.
-- :mod:`artemis.agents.validator.action_execution` -- decision parsing,
+- :mod:`omnipilot.agents.validator.action_execution` -- decision parsing,
   turn-initial screenshot loading, single-action dispatch.
-- :mod:`artemis.agents.validator.precondition_xml` -- XML-hierarchy safety
+- :mod:`omnipilot.agents.validator.precondition_xml` -- XML-hierarchy safety
   net (element matching, coordinate self-healing, failure taxonomy).
-- :mod:`artemis.agents.validator.precondition_pixel` -- pixel/VLM safety net.
+- :mod:`omnipilot.agents.validator.precondition_pixel` -- pixel/VLM safety net.
 
 This module remains the stable import path: ``ValidatorNode``,
 ``ValidationErrorCategory``, and the patchable seams (``get_action_session``,
@@ -175,7 +175,7 @@ class ValidatorNode:
         """Pixel-level Safety Net: VLM comparison of the target crop.
 
         ``get_llm`` is passed through from this module's namespace so tests
-        patching ``artemis.agents.validator.validator.get_llm`` take effect.
+        patching ``omnipilot.agents.validator.validator.get_llm`` take effect.
         """
         return await precondition_pixel.validate_action_precondition_pixel(
             self.ctx,

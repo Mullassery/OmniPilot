@@ -749,7 +749,7 @@ class MemoryConfig(BaseModel):
         default_factory=dict,
         description=(
             "Per-agent overrides of the compiled-history ContextPolicy table"
-            " (artemis.memory.context_policy); keys are agent names, values"
+            " (omnipilot.memory.context_policy); keys are agent names, values"
             " are policy field overrides (e.g. {'planner': {'last_n_detailed': 3}})."
         ),
     )

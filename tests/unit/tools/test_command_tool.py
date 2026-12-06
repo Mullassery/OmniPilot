@@ -375,7 +375,7 @@ async def test_run_command_empty_output_is_labelled(mock_exec, mock_ctx):
 
 
 @pytest.mark.asyncio
-@patch("artemis.agents.log_analyzer.output_analyzer.get_llm")
+@patch("omnipilot.agents.log_analyzer.output_analyzer.get_llm")
 async def test_analyze_task_output_tool(mock_get_llm, mock_ctx):
     # Set up mock LLM
     mock_llm = MagicMock()
@@ -548,7 +548,7 @@ def test_analyze_task_output_tool_subclass():
 
 
 @pytest.mark.asyncio
-@patch("artemis.agents.log_analyzer.output_analyzer.get_llm")
+@patch("omnipilot.agents.log_analyzer.output_analyzer.get_llm")
 async def test_analyze_task_output_tool_direct_execute(mock_get_llm, mock_ctx):
     """Verify direct AnalyzeTaskOutputTool.execute execution."""
     from omnipilot.tools.command_tool import (
@@ -768,12 +768,12 @@ async def test_cloud_mode_command_has_hard_timeout(mock_ctx, monkeypatch):
     monkeypatch.setenv("ARTEMIS_CLOUD_MODE", "1")
     device = MagicMock()
     device.shell = MagicMock(side_effect=lambda _script: time.sleep(1.0) or "late")
-    with patch("artemis.tools.command_tool.get_adb_device", return_value=device):
+    with patch("omnipilot.tools.command_tool.get_adb_device", return_value=device):
         run_command = get_run_adb_command_tool(mock_ctx)
         res = await run_command.ainvoke({"CommandLine": "logcat", "WaitMsBeforeAsync": 100})
     assert "did not finish within" in res
 
     device.shell = MagicMock(return_value="fast\n")
-    with patch("artemis.tools.command_tool.get_adb_device", return_value=device):
+    with patch("omnipilot.tools.command_tool.get_adb_device", return_value=device):
         res = await run_command.ainvoke({"CommandLine": "echo fast", "WaitMsBeforeAsync": 500})
     assert "fast" in res

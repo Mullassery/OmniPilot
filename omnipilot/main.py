@@ -40,7 +40,7 @@ def _root_tokens() -> frozenset[str]:
 def normalize_argv(argv: list[str]) -> list[str]:
     """Insert ``run`` when the first argument is not a known root command/flag.
 
-    Keeps ``python -m artemis.main "some goal"`` working as ``run "some goal"``.
+    Keeps ``python -m omnipilot.main "some goal"`` working as ``run "some goal"``.
     """
     if len(argv) > 1 and argv[1] not in _root_tokens():
         return [argv[0], "run", *argv[1:]]
@@ -48,7 +48,7 @@ def normalize_argv(argv: list[str]) -> list[str]:
 
 
 def cli():
-    # If invoked directly as python -m artemis.main without subcommand 'run',
+    # If invoked directly as python -m omnipilot.main without subcommand 'run',
     # check if first argument is a goal rather than a subcommand
     sys.argv[:] = normalize_argv(sys.argv)
     app()

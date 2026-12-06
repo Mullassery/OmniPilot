@@ -65,7 +65,7 @@ async def test_object_detector_concurrency_and_throttling(tmp_path):
     mock_llm.ainvoke = AsyncMock(side_effect=mock_generate_content)
 
     with patch(
-        "artemis.agents.object_detector.object_detector.get_llm",
+        "omnipilot.agents.object_detector.object_detector.get_llm",
         return_value=mock_llm,
     ):
         # --- TEST 1: Concurrency Assertion (5 labels) ---

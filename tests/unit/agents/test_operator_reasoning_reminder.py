@@ -105,7 +105,7 @@ async def test_reminder_follows_a_silent_turn_and_costs_no_extra_call(tmp_path):
     llm = MagicMock()
     llm.ainvoke = AsyncMock(side_effect=ainvoke)
     llm.bind_tools.return_value = llm
-    with patch("artemis.agents.operator.operator.get_llm", return_value=llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=llm):
         for _ in range(4):
             await node(state)
 

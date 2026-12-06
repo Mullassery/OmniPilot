@@ -176,7 +176,7 @@ async def test_operator_deleting_check_line_is_restored(tmp_path):
 
     rewritten = "- [/] Create the alarm\n  - assert: a toast appeared\n- [ ] Next milestone\n"
     with patch(
-        "artemis.graph.graph.invoke_tool_with_injection",
+        "omnipilot.graph.graph.invoke_tool_with_injection",
         side_effect=_save_invoke(path),
     ):
         wrapped = wrap_note_tool(ctx, _save_tool())
@@ -199,7 +199,7 @@ async def test_operator_rewording_check_line_restores_original_keeps_new(tmp_pat
         "  - verify: alarm roughly configured\n",
     )
     with patch(
-        "artemis.graph.graph.invoke_tool_with_injection",
+        "omnipilot.graph.graph.invoke_tool_with_injection",
         side_effect=_save_invoke(path),
     ):
         wrapped = wrap_note_tool(ctx, _save_tool())
@@ -219,7 +219,7 @@ async def test_deleted_parent_turns_check_into_task_level_at_end(tmp_path):
     # Whole parent subgoal removed
     rewritten = "- [ ] Next milestone\n"
     with patch(
-        "artemis.graph.graph.invoke_tool_with_injection",
+        "omnipilot.graph.graph.invoke_tool_with_injection",
         side_effect=_save_invoke(path),
     ):
         wrapped = wrap_note_tool(ctx, _save_tool())
@@ -237,7 +237,7 @@ async def test_operator_adding_check_lines_is_allowed(tmp_path):
 
     extended = GUARDED_PLAN + "  - verify: extra criterion\n"
     with patch(
-        "artemis.graph.graph.invoke_tool_with_injection",
+        "omnipilot.graph.graph.invoke_tool_with_injection",
         side_effect=_save_invoke(path),
     ):
         wrapped = wrap_note_tool(ctx, _save_tool())
@@ -257,7 +257,7 @@ async def test_guard_holds_with_planner_validation_disabled_and_checks_off(tmp_p
     ctx = _guard_ctx(tmp_path, disable_checker=True, disable_planner_validation=True)
 
     with patch(
-        "artemis.graph.graph.invoke_tool_with_injection",
+        "omnipilot.graph.graph.invoke_tool_with_injection",
         side_effect=_save_invoke(path),
     ):
         wrapped = wrap_note_tool(ctx, _save_tool())

@@ -61,7 +61,7 @@ def test_spawn_daemon(tmp_path):
     with (
         patch("subprocess.Popen", return_value=mock_proc) as mock_popen,
         patch(
-            "artemis.runtime.daemon_client.daemon_log_path",
+            "omnipilot.runtime.daemon_client.daemon_log_path",
             return_value=tmp_path / "daemon-8000.log",
         ),
     ):
@@ -77,7 +77,7 @@ def test_spawn_daemon(tmp_path):
 
 
 def test_ensure_daemon_running_when_already_active():
-    with patch("artemis.runtime.daemon_client.is_daemon_running", return_value=True):
+    with patch("omnipilot.runtime.daemon_client.is_daemon_running", return_value=True):
         ok, base_url = ensure_daemon_running(host="127.0.0.1", port=8000)
         assert ok is True
         assert base_url == "http://127.0.0.1:8000"
@@ -92,8 +92,8 @@ def test_ensure_daemon_running_standalone_override(monkeypatch):
 
 def test_ensure_daemon_running_auto_spawns():
     with (
-        patch("artemis.runtime.daemon_client.is_daemon_running", side_effect=[False, True]),
-        patch("artemis.runtime.daemon_client.spawn_daemon") as mock_spawn,
+        patch("omnipilot.runtime.daemon_client.is_daemon_running", side_effect=[False, True]),
+        patch("omnipilot.runtime.daemon_client.spawn_daemon") as mock_spawn,
     ):
         ok, base_url = ensure_daemon_running(timeout=1.0, wait_ready=True)
         assert ok is True

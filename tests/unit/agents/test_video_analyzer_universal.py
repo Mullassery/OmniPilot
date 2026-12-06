@@ -113,11 +113,11 @@ async def test_exec_single_chunk_universal(mock_context, tmp_path):
 
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.extract_keyframes_from_video",
+            "omnipilot.agents.video_analyzer.video_analyzer.extract_keyframes_from_video",
             return_value=fake_keyframes,
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.get_llm",
+            "omnipilot.agents.video_analyzer.video_analyzer.get_llm",
             return_value=mock_llm,
         ),
     ):
@@ -166,7 +166,7 @@ async def test_exec_analyze_audio_universal(mock_context, tmp_path):
     mock_llm.bind_tools.return_value = mock_bound
 
     with patch(
-        "artemis.agents.video_analyzer.video_analyzer.get_llm",
+        "omnipilot.agents.video_analyzer.video_analyzer.get_llm",
         return_value=mock_llm,
     ):
         result = await agent._exec_analyze_audio_universal(
@@ -216,7 +216,7 @@ async def test_run_universal_multi_turn_reasoning(mock_context):
 
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.get_llm",
+            "omnipilot.agents.video_analyzer.video_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch.object(
@@ -275,20 +275,20 @@ async def _run_chunk_with_response(agent, tmp_path, response):
     persist = AsyncMock()
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.extract_keyframes_from_video",
+            "omnipilot.agents.video_analyzer.video_analyzer.extract_keyframes_from_video",
             return_value=[(0.0, b"frame0")],
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.extract_frames_at_timestamps",
+            "omnipilot.agents.video_analyzer.video_analyzer.extract_frames_at_timestamps",
             return_value=[],
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.extract_audio_from_video",
+            "omnipilot.agents.video_analyzer.video_analyzer.extract_audio_from_video",
             new_callable=AsyncMock,
             side_effect=RuntimeError("no audio track"),
         ),
         patch(
-            "artemis.agents.video_analyzer.universal_engine._persist_universal_events",
+            "omnipilot.agents.video_analyzer.universal_engine._persist_universal_events",
             persist,
         ),
         patch.object(

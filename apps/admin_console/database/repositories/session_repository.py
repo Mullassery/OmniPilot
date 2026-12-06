@@ -526,6 +526,38 @@ class SessionRepository:
         except Exception:
             return False
 
+    def record_terminal_status(
+        self,
+        session_id: str,
+        status: str,
+        end_time: float | None = None,
+        goal: str | None = None,
+    ) -> bool:
+        """Persist a terminal status even if the worker died before creating its row.
+
+        A task whose worker exits during startup (missing credentials, import
+        error, no device) never writes a ``sessions`` row. Without one,
+        ``GET /api/sessions/{id}`` stays 404 and SDK pollers report
+        "launching" until they time out. Insert a minimal row so every
+        admitted task reaches an observable terminal state.
+        """
+        if self.update_session_status(session_id, status, end_time):
+            return True
+        try:
+            with db_session(self.db_path) as conn:
+                t = end_time or time.time()
+                cursor = conn.cursor()
+                cursor.execute(
+                    "INSERT OR IGNORE INTO sessions "
+                    "(session_id, initial_goal, start_time, end_time, status) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (str(session_id), goal, t, t, status),
+                )
+                conn.commit()
+                return cursor.rowcount > 0
+        except Exception:
+            return False
+
     def mark_all_running_cancelled(self) -> int:
         try:
             with db_session(self.db_path) as conn:

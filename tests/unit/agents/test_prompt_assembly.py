@@ -166,7 +166,7 @@ def test_full_set_enum_slots_render_verbatim():
 
 
 def _render_flash(available_tools: frozenset[str]) -> str:
-    template_text = (REPO_ROOT / "artemis/agents/flash/flash_runner.md").read_text(encoding="utf-8")
+    template_text = (REPO_ROOT / "omnipilot/agents/flash/flash_runner.md").read_text(encoding="utf-8")
     return Template(template_text).render(goal="test goal", available_tools=available_tools)
 
 

@@ -97,13 +97,13 @@ def _http_error(code: int, body: bytes = b'{"success": false, "error": "no"}'):
 
 
 def _urlopen():
-    return patch("artemis.clients.accessibility_client.urllib.request.urlopen")
+    return patch("omnipilot.clients.accessibility_client.urllib.request.urlopen")
 
 
 @pytest.fixture
 def client():
     manager = FakeManager()
-    with patch("artemis.clients.accessibility_client.ensure_device_awake", return_value=None):
+    with patch("omnipilot.clients.accessibility_client.ensure_device_awake", return_value=None):
         yield AccessibilityClient("dev", manager=manager), manager
 
 
@@ -122,7 +122,7 @@ def test_connect_provisions_and_lazy_path_does_not(client):
 
     lazy = AccessibilityClient("dev", manager=FakeManager())
     with (
-        patch("artemis.clients.accessibility_client.ensure_device_awake", return_value=None),
+        patch("omnipilot.clients.accessibility_client.ensure_device_awake", return_value=None),
         _urlopen() as urlopen,
     ):
         urlopen.return_value = _response(XML.encode())

@@ -14,10 +14,10 @@
 
 """Consistency contract between the stdio ADB MCP server and the action manifest.
 
-``artemis/mcp/adb_server.py`` deliberately keeps its historical *pixel-space*
+``omnipilot/mcp/adb_server.py`` deliberately keeps its historical *pixel-space*
 contract for external MCP clients (absolute pixel coordinates, combined
 ``coordinates`` list parameters, ``KEYCODE_*`` vocabulary), so its FastMCP tools
-are hand-written rather than generated from ``artemis.mcp.action_specs``. This
+are hand-written rather than generated from ``omnipilot.mcp.action_specs``. This
 suite is the compensating contract:
 
 * **Fixture pin** -- the full generated schema of every adb_server tool is

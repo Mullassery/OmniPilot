@@ -177,7 +177,7 @@ def directory_is_writable(path: Path) -> tuple[bool, str | None]:
 def intended_traces_path() -> Path:
     """Return the traces directory the settings loader *would* pick, without creating it.
 
-    Mirrors the selection order of :func:`artemis.config.paths.get_default_traces_path`
+    Mirrors the selection order of :func:`omnipilot.config.paths.get_default_traces_path`
     (``ARTEMIS_TRACES_DIR`` env, else the user app dir when the install mode
     keeps mutable state there, else ``ROOT_DIR/traces``) minus its ``mkdir``.
     Used only when that function raised, so the probe can still name the

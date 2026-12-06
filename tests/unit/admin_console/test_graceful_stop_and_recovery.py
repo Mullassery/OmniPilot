@@ -47,7 +47,7 @@ def isolated(tmp_path, monkeypatch):
     lock_dir.mkdir()
     monkeypatch.setattr(cancel_requests, "get_temp_dir", lambda _subfolder=None: marker_dir)
     monkeypatch.setattr(
-        "artemis.runtime.device_lock.get_temp_dir", lambda _subfolder=None: lock_dir
+        "omnipilot.runtime.device_lock.get_temp_dir", lambda _subfolder=None: lock_dir
     )
     monkeypatch.setenv("ARTEMIS_CANCEL_GRACE_SECONDS", "5")
     for task in list(TaskQueueService._forced_stop_tasks):
@@ -82,7 +82,7 @@ def _stop_patches(stack: ExitStack, owner: DeviceLockOwner, alive: bool = True):
     stack.enter_context(patch(f"{TQS}.DeviceExecutionLock.is_active_owner", return_value=True))
     stack.enter_context(patch(f"{TQS}.DeviceExecutionLock.cleanup_stale_locks"))
     stack.enter_context(patch(f"{TQS}.session_repo.update_session_status"))
-    stack.enter_context(patch("artemis.runtime.trace_store.update_trace_status"))
+    stack.enter_context(patch("omnipilot.runtime.trace_store.update_trace_status"))
     pid_alive = stack.enter_context(patch(f"{TQS}.pid_is_alive", return_value=alive))
     terminate = stack.enter_context(patch(f"{TQS}.process_supervisor.terminate_tree_verified"))
     return pid_alive, terminate

@@ -17,7 +17,7 @@
 Incidents are stored in ``state.open_incident`` and the step's
 ``last_execution_result``. Consecutive failures increment the count; a
 terminal action dispatched without error closes the incident. Prompt rendering lives in
-``artemis.agents.operator.prompts.ExecutionIncidentPromptComponent``.
+``omnipilot.agents.operator.prompts.ExecutionIncidentPromptComponent``.
 """
 
 from dataclasses import asdict, dataclass, field

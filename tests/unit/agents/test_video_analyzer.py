@@ -60,7 +60,7 @@ async def test_video_analyzer_run():
 
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.genai.Client",
+            "omnipilot.agents.video_analyzer.video_analyzer.genai.Client",
             return_value=mock_client,
         ),
         patch(
@@ -70,7 +70,7 @@ async def test_video_analyzer_run():
         ),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
+            "omnipilot.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
             AsyncMock(),
         ),
     ):
@@ -215,11 +215,11 @@ async def test_video_analyzer_preserves_thought_signature():
 
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.genai.Client",
+            "omnipilot.agents.video_analyzer.video_analyzer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.get_controller",
+            "omnipilot.agents.video_analyzer.video_analyzer.get_controller",
             return_value=mock_controller,
         ),
         patch(
@@ -233,11 +233,11 @@ async def test_video_analyzer_preserves_thought_signature():
         ),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
+            "omnipilot.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
             AsyncMock(),
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.compress_video_for_api",
+            "omnipilot.agents.video_analyzer.video_analyzer.compress_video_for_api",
             AsyncMock(return_value=Path("/tmp/video.mp4")),
         ),
     ):
@@ -417,11 +417,11 @@ async def test_video_analyzer_sub_agent_confidence_validation():
 
     with (
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.genai.Client",
+            "omnipilot.agents.video_analyzer.video_analyzer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.get_controller",
+            "omnipilot.agents.video_analyzer.video_analyzer.get_controller",
             return_value=mock_controller,
         ),
         patch(
@@ -438,11 +438,11 @@ async def test_video_analyzer_sub_agent_confidence_validation():
         patch("pathlib.Path.touch"),
         patch("pathlib.Path.is_dir", return_value=True),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
+            "omnipilot.agents.video_analyzer.video_analyzer.cleanup_abandoned_gemini_files",
             AsyncMock(),
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.compress_video_for_api",
+            "omnipilot.agents.video_analyzer.video_analyzer.compress_video_for_api",
             AsyncMock(return_value=Path("/tmp/video.mp4")),
         ),
         patch(

@@ -3,7 +3,7 @@
 ``AgentConfigBuilder.with_verification_level`` mirrors ``--verification-level``
 and ``with_pro_config(verification_level=..., explorer_mode=...)`` carries both
 knobs in one call; both resolve through the single preset table in
-``artemis.config``.
+``omnipilot.config``.
 """
 
 import pytest

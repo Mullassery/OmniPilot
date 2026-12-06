@@ -84,7 +84,7 @@ async def test_explorer_ask_image_processor_tool():
     logger.addHandler(handler)
 
     # Attach the main agent logger to capture internal step logs
-    agent_logger = logging.getLogger("artemis.agents.explorer")
+    agent_logger = logging.getLogger("omnipilot.agents.explorer")
     agent_logger.setLevel(logging.INFO)
     agent_logger.addHandler(handler)
 
@@ -190,11 +190,11 @@ async def test_explorer_ask_image_processor_tool():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.perception_tools.ImageProcessor",
+            "omnipilot.agents.explorer.perception_tools.ImageProcessor",
             return_value=mock_image_processor_instance,
         ),
     ):

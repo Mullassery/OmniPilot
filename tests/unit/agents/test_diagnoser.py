@@ -47,9 +47,9 @@ def mock_state():
     return state
 
 
-@patch("artemis.agents.diagnoser.diagnoser.get_llm")
-@patch("artemis.agents.diagnoser.diagnoser.get_video_analyzer_tool")
-@patch("artemis.agents.diagnoser.diagnoser.get_analyze_logs_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_llm")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_video_analyzer_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_analyze_logs_tool")
 @pytest.mark.asyncio
 async def test_diagnostic_agent_simple_call(
     mock_get_log_tool,
@@ -85,9 +85,9 @@ async def test_diagnostic_agent_simple_call(
     assert result == "I diagnosed the issue: it is a network error."
 
 
-@patch("artemis.agents.diagnoser.diagnoser.get_llm")
-@patch("artemis.agents.diagnoser.diagnoser.get_video_analyzer_tool")
-@patch("artemis.agents.diagnoser.diagnoser.get_analyze_logs_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_llm")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_video_analyzer_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_analyze_logs_tool")
 @pytest.mark.asyncio
 async def test_diagnostic_agent_tool_calls(
     mock_get_log_tool,
@@ -163,9 +163,9 @@ async def test_diagnostic_agent_tool_calls(
     mock_video_tool.ainvoke.assert_called_once()
 
 
-@patch("artemis.agents.diagnoser.diagnoser.get_llm")
-@patch("artemis.agents.diagnoser.diagnoser.get_video_analyzer_tool")
-@patch("artemis.agents.diagnoser.diagnoser.get_analyze_logs_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_llm")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_video_analyzer_tool")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_analyze_logs_tool")
 @pytest.mark.asyncio
 async def test_diagnostic_agent_no_video_tool_when_disabled(
     mock_get_log_tool,
@@ -212,8 +212,8 @@ async def test_diagnostic_agent_no_video_tool_when_disabled(
     assert "analyze_logs" in tool_names
 
 
-@patch("artemis.agents.diagnoser.diagnoser.get_llm")
-@patch("artemis.tools.video_tool.VideoAnalyzer")
+@patch("omnipilot.agents.diagnoser.diagnoser.get_llm")
+@patch("omnipilot.tools.video_tool.VideoAnalyzer")
 @pytest.mark.asyncio
 async def test_diagnoser_background_job_lifecycle(
     mock_video_analyzer_class, mock_get_llm, mock_state
@@ -277,11 +277,11 @@ async def test_diagnoser_background_job_lifecycle(
     real_video_tool = get_video_analyzer_tool(ctx, role="diagnoser")
 
     with patch(
-        "artemis.tools.log_tool.get_analyze_logs_tool",
+        "omnipilot.tools.log_tool.get_analyze_logs_tool",
         return_value=Mock(name="analyze_logs"),
     ):
         with patch(
-            "artemis.tools.video_tool.get_video_analyzer_tool",
+            "omnipilot.tools.video_tool.get_video_analyzer_tool",
             return_value=real_video_tool,
         ):
             result = await agent.run("Diagnose video issue", mock_state)

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Backward compatibility alias for artemis.drivers.types."""
+"""Backward compatibility alias for omnipilot.drivers.types."""
 
 from omnipilot.drivers.types import (
     Bounds,

@@ -194,7 +194,7 @@ async def test_process_plan_write_only_queues(tmp_path):
     mock_tool.name = "save_note"
     mock_tool.description = "save"
 
-    with patch("artemis.graph.graph.invoke_tool_with_injection", side_effect=fake_invoke):
+    with patch("omnipilot.graph.graph.invoke_tool_with_injection", side_effect=fake_invoke):
         wrapped = wrap_note_tool(ctx, mock_tool)
         await wrapped.ainvoke(
             {"key": "task_plan", "content": PLAN_WITH_CHECKS, "tool_call_id": "t1"}
@@ -451,10 +451,10 @@ async def test_execution_check_spawns_after_record_step_with_correct_anchor(tmp_
 
     with (
         patch(
-            "artemis.agents.checker.checker.run_checkpoint_check",
+            "omnipilot.agents.checker.checker.run_checkpoint_check",
             side_effect=fake_check,
         ),
-        patch("artemis.graph.graph._get_active_subgoal_hashes", return_value=("h", None)),
+        patch("omnipilot.graph.graph._get_active_subgoal_hashes", return_value=("h", None)),
     ):
         update = await execution_check_node(state, ctx)
         assert ctx.data_engine.record_step.called
@@ -476,7 +476,7 @@ async def test_execution_check_no_spawn_after_user_stop(tmp_path):
     ctx.pending_checkpoints.append(_pending())
     state = _make_state(operator_raw_data=_raw_data(), user_stop_requested=True)
 
-    with patch("artemis.graph.graph._get_active_subgoal_hashes", return_value=("h", None)):
+    with patch("omnipilot.graph.graph._get_active_subgoal_hashes", return_value=("h", None)):
         await execution_check_node(state, ctx)
 
     assert ctx.checkpoint_tasks == {}
@@ -501,7 +501,7 @@ async def test_planner_flag_is_advisory_hint_only(tmp_path):
     ctx.planner_task = flagged
     state = _make_state(operator_raw_data=_raw_data())
 
-    with patch("artemis.graph.graph._get_active_subgoal_hashes", return_value=("h", None)):
+    with patch("omnipilot.graph.graph._get_active_subgoal_hashes", return_value=("h", None)):
         update = await execution_check_node(state, ctx)
 
     # Actions are not suppressed and the plan file is untouched.
@@ -545,7 +545,7 @@ async def test_concurrency_cap_leaves_excess_pending(tmp_path):
     async def fake_check(*a, **k):
         return CheckReport(verdicts=[])
 
-    with patch("artemis.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
+    with patch("omnipilot.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
         await spawn_pending_checkpoints(ctx, _make_state(), "sid")
         assert len(ctx.checkpoint_tasks) == 1
         assert len(ctx.pending_checkpoints) == 1
@@ -568,7 +568,7 @@ async def test_supersede_books_finished_unharvested_attempt_first(tmp_path):
     async def fake_check(*a, **k):
         return CheckReport(verdicts=[])
 
-    with patch("artemis.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
+    with patch("omnipilot.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
         await spawn_pending_checkpoints(ctx, _make_state(), "sid")
         new_run = ctx.checkpoint_tasks[GOAL_KEY]
         await new_run.task
@@ -603,7 +603,7 @@ async def test_supersede_cancels_running_attempt_and_books_superseded(tmp_path):
     async def fake_check(*a, **k):
         return CheckReport(verdicts=[])
 
-    with patch("artemis.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
+    with patch("omnipilot.agents.checker.checker.run_checkpoint_check", side_effect=fake_check):
         await spawn_pending_checkpoints(ctx, _make_state(), "sid")
         await ctx.checkpoint_tasks[GOAL_KEY].task
 
@@ -951,7 +951,7 @@ async def test_finding_line_regrows_on_model_plan_write(tmp_path):
     mock_tool.name = "save_note"
     mock_tool.description = "save"
 
-    with patch("artemis.graph.graph.invoke_tool_with_injection", side_effect=fake_invoke):
+    with patch("omnipilot.graph.graph.invoke_tool_with_injection", side_effect=fake_invoke):
         wrapped = wrap_note_tool(ctx, mock_tool)
         await wrapped.ainvoke({"key": "task_plan", "content": clean_rewrite, "tool_call_id": "t1"})
 
@@ -1017,7 +1017,7 @@ async def test_checker_note_prefix_writes_rejected_by_wrappers(tmp_path):
     update_tool.name = "update_note"
     update_tool.description = "update"
 
-    with patch("artemis.graph.graph.invoke_tool_with_injection", new_callable=AsyncMock) as inv:
+    with patch("omnipilot.graph.graph.invoke_tool_with_injection", new_callable=AsyncMock) as inv:
         wrapped_save = wrap_note_tool(ctx, save_tool)
         result = await wrapped_save.ainvoke(
             {"key": checker_note_key(GOAL_KEY), "content": "spoof", "tool_call_id": "t1"}

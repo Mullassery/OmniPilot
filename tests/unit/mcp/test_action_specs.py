@@ -234,7 +234,7 @@ def test_operator_verbs_lower_onto_manifest_actions():
 def test_manifest_wait_for_delay_uses_milliseconds():
     """The manifest's ``wait_for_delay`` takes ``time_in_ms``, never *seconds*.
 
-    ``artemis/tools/actions/device_actions.py`` used to shadow-register a second
+    ``omnipilot/tools/actions/device_actions.py`` used to shadow-register a second
     ``wait_for_delay`` taking *seconds* while every prompt teaches milliseconds.
     The shadow ToolRegistry channel is deleted; the manifest is the only surface
     left, and its unit must stay milliseconds.

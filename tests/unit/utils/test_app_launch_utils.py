@@ -209,7 +209,7 @@ def test_describe_lists_other_member_packages():
     assert task.describe() == "task #5 (base=c.d, resumed=a.b/.Dialog, also=e.f)"
 
 
-@patch("artemis.utils.app_launch_utils.get_adb_device")
+@patch("omnipilot.utils.app_launch_utils.get_adb_device")
 def test_get_foreground_task_reads_dumpsys(mock_get_device, mock_context):
     device = Mock()
     device.shell.return_value = DUMP_SETTINGS_TASK_WITH_SEARCH_ON_TOP
@@ -225,7 +225,7 @@ def test_get_foreground_task_reads_dumpsys(mock_get_device, mock_context):
     assert task is not None and task.base_package == SETTINGS
 
 
-@patch("artemis.utils.app_launch_utils.get_adb_device")
+@patch("omnipilot.utils.app_launch_utils.get_adb_device")
 def test_get_foreground_task_falls_back_to_the_full_dump_without_grep(
     mock_get_device, mock_context
 ):
@@ -258,7 +258,7 @@ def test_task_header_accepts_android_11_taskrecord_form():
     assert task.owns("com.example.app")
 
 
-@patch("artemis.utils.app_launch_utils.get_adb_device")
+@patch("omnipilot.utils.app_launch_utils.get_adb_device")
 def test_get_foreground_task_tolerates_missing_device_and_errors(mock_get_device, mock_context):
     mock_get_device.return_value = None
     assert get_foreground_task(mock_context) is None
@@ -275,9 +275,9 @@ def test_get_foreground_task_tolerates_missing_device_and_errors(mock_get_device
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_app_success_immediate(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -296,9 +296,9 @@ async def test_launch_app_success_immediate(
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_app_success_when_top_task_belongs_to_app(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -319,9 +319,9 @@ async def test_launch_app_success_when_top_task_belongs_to_app(
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_app_success_permission_overlay_in_app_task(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -345,9 +345,9 @@ async def test_launch_app_success_permission_overlay_in_app_task(
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_app_failure_when_top_task_is_another_app(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -367,9 +367,9 @@ async def test_launch_app_failure_when_top_task_is_another_app(
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_timeout_message_names_foreground_package_and_task(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -397,9 +397,9 @@ async def test_launch_timeout_message_names_foreground_package_and_task(
 
 
 @pytest.mark.asyncio
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
 @patch("third_party.mobile_use.utils.app_launch_utils.UnifiedMobileController")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_launch_app_null_focus_keeps_polling_without_reading_task(
     mock_get_foreground, mock_controller_cls, mock_get_task, mock_context
 ):
@@ -423,8 +423,8 @@ async def test_launch_app_null_focus_keeps_polling_without_reading_task(
 
 @pytest.mark.asyncio
 @patch("third_party.mobile_use.utils.app_launch_utils.launch_app_with_retries")
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_initial_launch_skips_launch_when_app_task_is_already_foreground(
     mock_get_foreground, mock_get_task, mock_launch, mock_context
 ):
@@ -442,8 +442,8 @@ async def test_initial_launch_skips_launch_when_app_task_is_already_foreground(
 @patch(
     "third_party.mobile_use.utils.app_launch_utils.launch_app_with_retries", new_callable=AsyncMock
 )
-@patch("artemis.utils.app_launch_utils.get_foreground_task")
-@patch("artemis.utils.app_launch_utils.get_current_foreground_package_async")
+@patch("omnipilot.utils.app_launch_utils.get_foreground_task")
+@patch("omnipilot.utils.app_launch_utils.get_current_foreground_package_async")
 async def test_initial_launch_launches_when_another_app_is_foreground(
     mock_get_foreground, mock_get_task, mock_launch, mock_context
 ):

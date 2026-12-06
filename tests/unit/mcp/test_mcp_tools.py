@@ -133,7 +133,7 @@ def test_mobile_run_task_with_device_serial(temp_trace_env):
         # Hermetic device validation: the requested serial reports as ready
         # regardless of what is attached to the host running the tests.
         patch(
-            "artemis.runtime.device_pool.device_pool.try_list_devices",
+            "omnipilot.runtime.device_pool.device_pool.try_list_devices",
             return_value=[SimpleNamespace(serial="pixel-11-pro-001", state="device")],
         ),
     ):

@@ -213,7 +213,7 @@ def _run_cli(*args: str) -> subprocess.CompletedProcess:
     # A wide, colorless console keeps Rich from wrapping or styling option names.
     env = {**os.environ, "COLUMNS": "200", "NO_COLOR": "1", "TERM": "dumb"}
     return subprocess.run(
-        [sys.executable, "-m", "artemis.main", *args],
+        [sys.executable, "-m", "omnipilot.main", *args],
         capture_output=True,
         text=True,
         env=env,

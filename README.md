@@ -318,6 +318,54 @@ for the iOS demo, UI tests, and XCUITest adapter. The host falls back to
 `/Applications/Xcode.app/Contents/Developer` when `xcode-select` points at
 Command Line Tools.
 
+## Task host and SDKs (Python and JavaScript)
+
+The Python task host (`omnipilot-admin`, from `apps/admin_console`) is the HTTP
+front door used by SDKs, CI jobs and the rest of the MarTech stack. It queues
+goals per device, runs each one in an isolated worker (`python -m omnipilot.main`),
+and records a terminal status for every admitted task, including tasks whose
+worker exits during startup (for example, a missing model key or no device).
+
+```bash
+uv sync --all-packages
+uv run omnipilot-admin --port 8000          # POST /api/run, GET /api/sessions/{id}, ...
+```
+
+| Client | Install | Source |
+| --- | --- | --- |
+| Python | `pip install omnipilot-client` | [`packages/omnipilot-client`](packages/omnipilot-client) |
+| JavaScript / TypeScript | `npm install @omnipilot/client` | [`packages/omnipilot-client-js`](packages/omnipilot-client-js) |
+
+Both clients send the same wire format: a client-generated task id as `session_id`
+(retries are idempotent) and the same terminal statuses. Both fall back to the live
+scheduler queue while a session row does not exist yet.
+
+```ts
+import { OmniPilotClient } from "@omnipilot/client";
+
+const result = await new OmniPilotClient({ baseUrl: "http://127.0.0.1:8000" })
+  .run("Open Settings and enable dark mode", { expectedOutput: "Dark mode is On" });
+console.log(result.status, result.succeeded);
+```
+
+## Place in the Mullassery MarTech stack
+
+OmniPilot is the stack's **mobile journey verification** layer. It drives a real
+app and proves what happened on screen. It does not collect analytics, hold consent
+or read customer profiles. Those jobs belong to PyTagShield and PyCustomerHub.
+The hand-off is:
+
+```
+OmniPilot runs a journey  ->  the app's PyCustomerHub SDK emits events
+  ->  PyTagShield (consent, minimization)  ->  PyCustomerHub profile
+```
+
+[`packages/omnipilot-client-js/examples/verify-journey-reached-cdp.ts`](packages/omnipilot-client-js/examples/verify-journey-reached-cdp.ts)
+proves both halves: OmniPilot verifies the on-device result, then the script checks
+that the journey's events reached the test user's CDP profile. Product adapters for
+the stack-level integration live in
+[MullasseryEcosystem](https://github.com/Mullassery/Mullassery/blob/main/README.md).
+
 ## JUnit reports
 
 Task-running commands accept `--junit <path>`:
@@ -463,6 +511,11 @@ crates/omnipilot-cli       omnipilot command-line interface
 crates/omnipilot-mcp       MCP stdio server
 apple/                     XcodeGen spec, SwiftUI demo, XCUITest harness
 docs/                      Architecture, protocol, Apple notes, roadmap, upstream
+apps/admin_console        Python task host (HTTP API used by the SDKs)
+omnipilot/                Python agent runtime (Android via ADB/UIAutomator)
+packages/omnipilot-client     Python SDK
+packages/omnipilot-client-js  JavaScript/TypeScript SDK
+third_party/mobile_use    Vendored upstream modules (see NOTICE)
 traces/                    Runtime evidence and event logs (gitignored)
 ```
 

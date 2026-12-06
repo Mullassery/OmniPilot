@@ -87,7 +87,7 @@ async def test_save_note_pure_callable_execution(mock_ctx, tmp_path):
 async def test_save_note_pure_execution_failure(mock_ctx):
     """Verify error handling when save_note_content fails."""
     with patch(
-        "artemis.tools.scratchpad.save_note_content",
+        "omnipilot.tools.scratchpad.save_note_content",
         side_effect=PermissionError("Permission denied"),
     ):
         result = await save_note_pure.execute(

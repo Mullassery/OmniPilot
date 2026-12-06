@@ -32,8 +32,8 @@ from omnipilot.agents.planner.planner import build_planner_system_blocks
 from omnipilot.context import ArtemisContext, ExecutionSetup
 from omnipilot.graph.state import State
 
-PLANNER_JSON = Path(__file__).resolve().parents[3] / "artemis/agents/planner/planner.json"
-OPERATOR_JSON = Path(__file__).resolve().parents[3] / "artemis/agents/operator/operator.json"
+PLANNER_JSON = Path(__file__).resolve().parents[3] / "omnipilot/agents/planner/planner.json"
+OPERATOR_JSON = Path(__file__).resolve().parents[3] / "omnipilot/agents/operator/operator.json"
 
 
 def _planner_data():

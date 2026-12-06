@@ -168,7 +168,7 @@ class AgentConfigBuilder(AgentConfigBuilderBase):
     def with_verification_level(self, level: str) -> "AgentConfigBuilder":
         """Apply a coarse Checker preset (the ``--verification-level`` knob).
 
-        Presets are defined once in :data:`artemis.config.VERIFICATION_LEVEL_PRESETS`:
+        Presets are defined once in :data:`omnipilot.config.VERIFICATION_LEVEL_PRESETS`:
         ``off`` (no Checker), ``final`` (exit review only, the factory default),
         ``checkpoints`` (every plan checkpoint + exit review) and ``strict``
         (checkpoints with a larger repair budget; a failed assert halts).

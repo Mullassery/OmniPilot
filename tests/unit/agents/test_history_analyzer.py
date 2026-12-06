@@ -71,7 +71,7 @@ async def test_history_analyzer_simple_query_no_tool_call():
 
     with (
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_llm",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch("pathlib.Path.exists", return_value=False),  # Force system prompt fallback
@@ -145,7 +145,7 @@ async def test_history_analyzer_detailed_query_with_tool_call():
 
     with (
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_llm",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch("pathlib.Path.exists", return_value=False),  # Force fallback prompt
@@ -236,7 +236,7 @@ async def test_history_analyzer_read_note_tool_call():
 
     with (
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_llm",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch("pathlib.Path.exists", mock_exists),
@@ -347,14 +347,14 @@ async def test_history_analyzer_integration_with_task_tree():
     # Mock the policy-table compiled-history renderer (M4)
     with (
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_llm",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_note_file_path",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_note_file_path",
             return_value=mock_path,
         ),
-        patch("artemis.agents.history_analyzer.history_analyzer.build_history_for") as mock_build,
+        patch("omnipilot.agents.history_analyzer.history_analyzer.build_history_for") as mock_build,
     ):
         mock_build.return_value = "Mocked operation history"
         analyzer = HistoryAnalyzer(mock_ctx)
@@ -418,7 +418,7 @@ async def test_history_analyzer_tool_message_status_is_structural(result, expect
 
     with (
         patch(
-            "artemis.agents.history_analyzer.history_analyzer.get_llm",
+            "omnipilot.agents.history_analyzer.history_analyzer.get_llm",
             return_value=mock_llm,
         ),
         patch.object(

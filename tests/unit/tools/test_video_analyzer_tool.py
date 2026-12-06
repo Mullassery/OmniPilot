@@ -62,7 +62,7 @@ def test_video_analyzer_tool_subclass():
 async def test_video_analyzer_direct_execution_success(mock_ctx):
     """Verify direct execution of VideoAnalyzerTool.execute returns outcome directly."""
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         return_value=("Video analysis success details", "success"),
     ):
@@ -78,7 +78,7 @@ async def test_video_analyzer_direct_execution_success(mock_ctx):
 async def test_video_analyzer_direct_execution_failed(mock_ctx):
     """Verify direct execution handles failed status properly."""
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         return_value=("Could not find target element", "failed"),
     ):
@@ -94,7 +94,7 @@ async def test_video_analyzer_direct_execution_failed(mock_ctx):
 async def test_video_analyzer_with_state_command(mock_ctx, mock_state):
     """Verify execute returns a ToolMessage when state is provided."""
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         return_value=("Action verified in video", "success"),
     ):
@@ -115,7 +115,7 @@ async def test_video_analyzer_with_state_command(mock_ctx, mock_state):
 async def test_video_analyzer_exception_handling(mock_ctx, mock_state):
     """Verify execute gracefully handles exceptions."""
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         side_effect=RuntimeError("Video processing error"),
     ):
@@ -144,7 +144,7 @@ async def test_video_analyzer_exception_handling(mock_ctx, mock_state):
 async def test_video_analyzer_callable_execution(mock_ctx):
     """Verify invoking video_analyzer directly as a callable."""
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         return_value=("Callable output", "success"),
     ):
@@ -174,7 +174,7 @@ async def test_get_video_analyzer_tool_pure_ainvoke(mock_ctx):
     assert pure_tool.name == "video_analyzer"
 
     with patch(
-        "artemis.tools.video_tool.VideoAnalyzer.run",
+        "omnipilot.tools.video_tool.VideoAnalyzer.run",
         new_callable=AsyncMock,
         return_value=("Pure tool output", "success"),
     ):

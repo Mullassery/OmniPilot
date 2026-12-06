@@ -17,7 +17,7 @@
 Per the history-module redesign §5 (single step-level lens, confirmed
 2026-08-31) this node no longer generates a per-step text capsule with its own
 LLM call. It dispatches the step to the shared
-:class:`~artemis.memory.step_memory.StepMemoryService` visual-transition lens
+:class:`~omnipilot.memory.step_memory.StepMemoryService` visual-transition lens
 (``ctx.step_memory``): pre/post screenshots are pulled from the DataEngine by
 step id, the red action-overlay and the ``flash_summarizer.md`` neutral-wording
 contract apply unchanged, and the result lands as a versioned

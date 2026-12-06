@@ -14,7 +14,7 @@
 
 """search_history: deterministic keyword / step-range lookup over stored history.
 
-One search surface over a :class:`~artemis.data_engine.history_reader.HistoryReader`'s
+One search surface over a :class:`~omnipilot.data_engine.history_reader.HistoryReader`'s
 raw records — step summaries, history chunks, exact actions and execution
 results, reasoning, the tool calls a step made (name, arguments, result
 text), notes, the OCR/UI-tree text of the step's pre and post screenshots

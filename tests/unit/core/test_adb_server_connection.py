@@ -168,7 +168,7 @@ async def test_probe_never_activates_reachable_endpoint(monkeypatch):
 async def test_default_resolver_uses_the_shared_toolchain(monkeypatch):
     captured: dict[str, object] = {}
     monkeypatch.setattr(
-        "artemis.core.diagnostics.adb_server_connection.toolchain.resolve",
+        "omnipilot.core.diagnostics.adb_server_connection.toolchain.resolve",
         lambda name: "sdk-platform-tools-adb" if name == "adb" else None,
     )
 

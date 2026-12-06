@@ -21,7 +21,7 @@ original (decision-time) screenshot.
 Extracted from ``validator.py``; the public entry point remains the
 ``ValidatorNode`` method, which delegates here. The ``get_llm_fn`` dependency
 is injected by the facade so that tests patching
-``artemis.agents.validator.validator.get_llm`` keep working.
+``omnipilot.agents.validator.validator.get_llm`` keep working.
 """
 
 import asyncio

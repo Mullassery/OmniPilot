@@ -62,7 +62,7 @@ OPERATOR_NODE_NAMES = frozenset({"operator", "flashrunner"})
 def extract_usage(response: Any) -> dict[str, int] | None:
     """Extracts unified token usage from an LLM response message, best-effort.
 
-    Thin wrapper over :func:`artemis.llm.google.usage.usage_from_message`
+    Thin wrapper over :func:`omnipilot.llm.google.usage.usage_from_message`
     that keeps the meter's historical four-key shape. Returns None when the
     response carries no usable usage numbers.
     """

@@ -33,7 +33,7 @@ class State(BaseModel):
     Every field is explicit (``extra="forbid"``): an undeclared write or an
     unknown constructor key fails loudly instead of becoming a silent ghost
     key. Undeclared *reads* (``getattr(state, k, default)``) are guarded by the
-    node visibility manifest in ``artemis.graph.visibility`` instead.
+    node visibility manifest in ``omnipilot.graph.visibility`` instead.
     """
 
     model_config = ConfigDict(

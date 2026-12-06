@@ -24,7 +24,7 @@ from omnipilot.runtime.device_lock import DeviceBusyError, DeviceExecutionLock
 @pytest.fixture(autouse=True)
 def isolated_lock_directory(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "artemis.runtime.device_lock.get_temp_dir",
+        "omnipilot.runtime.device_lock.get_temp_dir",
         lambda _name: tmp_path,
     )
 
@@ -401,7 +401,7 @@ def test_owner_is_alive_guards_against_recycled_pid():
 
     # 3. PID belongs to a Python / Artemis process -> alive
     mock_proc.name.return_value = "python3"
-    mock_proc.cmdline.return_value = ["python3", "-m", "artemis.main"]
+    mock_proc.cmdline.return_value = ["python3", "-m", "omnipilot.main"]
     with patch("psutil.Process", return_value=mock_proc):
         assert DeviceExecutionLock._owner_is_alive(owner) is True
 

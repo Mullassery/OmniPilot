@@ -28,9 +28,9 @@ from omnipilot.config import settings
 from omnipilot.context import ArtemisContext
 from omnipilot.graph.state import State
 
-EXPLORER = "artemis.agents.explorer.explorer"
-RUN_SETUP = "artemis.agents.explorer.run_setup"
-UNIVERSAL_RUNNER = "artemis.agents.explorer.universal_runner"
+EXPLORER = "omnipilot.agents.explorer.explorer"
+RUN_SETUP = "omnipilot.agents.explorer.run_setup"
+UNIVERSAL_RUNNER = "omnipilot.agents.explorer.universal_runner"
 
 
 def _context(model: str = "gemini-3.8-flash", denylist: list[str] | None = None) -> MagicMock:

@@ -16,9 +16,9 @@
 
 Two concerns live here so they are defined exactly once:
 
-* :mod:`artemis.llm.google.provider` - "is this endpoint Google?" and the
+* :mod:`omnipilot.llm.google.provider` - "is this endpoint Google?" and the
   Gemini model capability table (thinking levels, agentic video).
-* :mod:`artemis.llm.google.usage` - token-usage normalization across the
+* :mod:`omnipilot.llm.google.usage` - token-usage normalization across the
   LangChain, ``generate_content`` and Interactions API response shapes.
 
 Both modules are dependency-free (no settings, no SDK client) so they can be

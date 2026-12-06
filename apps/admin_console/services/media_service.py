@@ -566,7 +566,7 @@ class MediaService:
         the Checker's streamed reasoning (``check_streams.jsonl``: one record
         per attempt with timestamped ``segments``) and the machine-readable run
         outcome (``run_outcome.json``), all written by the Checker /
-        ``artemis.graph.checkpoints``. Missing files mean "no checks ran"
+        ``omnipilot.graph.checkpoints``. Missing files mean "no checks ran"
         (sessions recorded before transcripts existed simply have no streams).
         """
         session_dir = TRACES_PATH / session_id

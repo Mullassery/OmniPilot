@@ -49,7 +49,7 @@ REPLAY_TOOLS_CONFIG = {
         "description": (
             "Visual parsing agent that executes visual ReAct search loops using multi-modal models."
         ),
-        "module": "artemis.tools.explorer_tool",
+        "module": "omnipilot.tools.explorer_tool",
         "function": "_run_explorer_logic",
         "agent_name": "explorer",
         "denylist_args": ["ctx", "state"],
@@ -62,7 +62,7 @@ REPLAY_TOOLS_CONFIG = {
             "Visual parsing agent that writes Python code using OpenCV and"
             " computer vision to analyze and modify screen images."
         ),
-        "module": "artemis.tools.image_processor_tool",
+        "module": "omnipilot.tools.image_processor_tool",
         "function": "_run_image_processor_logic",
         "agent_name": "image_processor",
         "denylist_args": ["ctx", "state"],
@@ -73,7 +73,7 @@ REPLAY_TOOLS_CONFIG = {
     # "ask_validator": {
     #     "display_name": "Ask Validator",
     #     "description": "Validation agent that checks if a step or action was completed successfully.",
-    #     "module": "artemis.tools.validator_tool",
+    #     "module": "omnipilot.tools.validator_tool",
     #     ...
     # }
 }

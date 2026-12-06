@@ -54,7 +54,7 @@ def patch_controller(monkeypatch):
                 return factory(device_serial)
             return controller
 
-        monkeypatch.setattr("artemis.mcp.adb_server._get_controller", _fake_get_controller)
+        monkeypatch.setattr("omnipilot.mcp.adb_server._get_controller", _fake_get_controller)
         controller.calls = calls
         return controller
 

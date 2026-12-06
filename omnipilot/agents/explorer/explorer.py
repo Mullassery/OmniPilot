@@ -69,7 +69,7 @@ class Explorer(PerceptionToolsMixin, UniversalRunnerMixin, RunSetupMixin, Native
     """Locates UI elements on a screenshot for the ``ask_explorer`` tool.
 
     The tier (flash / pro / ultra) is applied per ``run`` call from
-    :data:`artemis.agents.explorer.tiers.EXPLORER_TIERS`; it decides the
+    :data:`omnipilot.agents.explorer.tiers.EXPLORER_TIERS`; it decides the
     engine, the turn budget, the exposed perception tools and the caching
     default.  Construction is side-effect free: no network client is created
     until the native Gemini branch actually needs one.
@@ -375,7 +375,7 @@ class Explorer(PerceptionToolsMixin, UniversalRunnerMixin, RunSetupMixin, Native
         structural pre-pass; only the parts of the query it cannot settle
         reach the tier's engine.  Returns the JSON string
         ``{"candidates": [...], "fallback_message": "..."}`` consumed by
-        ``artemis.tools.explorer_tool``.
+        ``omnipilot.tools.explorer_tool``.
         """
         tier = get_tier(version)
         self._apply_tier(tier)

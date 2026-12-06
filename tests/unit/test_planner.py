@@ -47,7 +47,7 @@ async def test_planner_validation():
     )
     mock_llm.with_structured_output.return_value = mock_structured
 
-    with patch("artemis.agents.planner.planner.get_llm", return_value=mock_llm) as get_llm:
+    with patch("omnipilot.agents.planner.planner.get_llm", return_value=mock_llm) as get_llm:
         res = await run_async_planner_validation(
             ctx=DummyCtx(),
             initial_goal="Do the task",

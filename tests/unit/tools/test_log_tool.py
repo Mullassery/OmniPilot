@@ -42,7 +42,7 @@ async def test_analyze_logs_tool_execution():
     mock_analyst.run = AsyncMock(return_value=expected_output)
 
     with patch(
-        "artemis.tools.log_tool.LogAnalyzerNode",
+        "omnipilot.tools.log_tool.LogAnalyzerNode",
         return_value=mock_analyst,
     ):
         tool = get_analyze_logs_tool(mock_ctx)
@@ -67,7 +67,7 @@ async def test_analyze_logs_tool_direct_call():
     mock_analyst.run = AsyncMock(return_value="Log scan complete.")
 
     with patch(
-        "artemis.tools.log_tool.LogAnalyzerNode",
+        "omnipilot.tools.log_tool.LogAnalyzerNode",
         return_value=mock_analyst,
     ):
         result = await analyze_logs(

@@ -113,11 +113,11 @@ async def test_video_analyzer_tools(artemis_context, mock_state, inputs_dir, tmp
 
     with (
         patch(
-            "artemis.controllers.unified_controller.get_active_session",
+            "omnipilot.controllers.unified_controller.get_active_session",
             return_value=mock_session,
         ),
         patch(
-            "artemis.agents.video_analyzer.video_analyzer.extract_audio_from_video",
+            "omnipilot.agents.video_analyzer.video_analyzer.extract_audio_from_video",
             AsyncMock(return_value=audio_copy),
         ),
     ):

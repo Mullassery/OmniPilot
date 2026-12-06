@@ -14,7 +14,7 @@
 
 """Native Gemini execution loop of ``Explorer.run``.
 
-Split out of ``artemis.agents.explorer.explorer``: the native-SDK reasoning
+Split out of ``omnipilot.agents.explorer.explorer``: the native-SDK reasoning
 loop and its named phases (model invocation, submit_answer interception and
 validation, tool dispatching, failure mapping, resource cleanup), packaged as
 a mixin consumed by ``Explorer``.  Every google-genai call goes through the

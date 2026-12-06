@@ -16,7 +16,7 @@
 
 The categories are produced by the XML gate (``precondition_xml``) and the
 pixel gate (``precondition_pixel``) and consumed by the execution loop when it
-opens an :mod:`artemis.agents.validator.incidents` record for the Operator.
+opens an :mod:`omnipilot.agents.validator.incidents` record for the Operator.
 """
 
 from enum import StrEnum

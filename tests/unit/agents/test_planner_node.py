@@ -70,7 +70,7 @@ async def test_planner_initial_plan(mock_context):
     mock_llm.astream.side_effect = mock_astream
     mock_llm.bind_tools = Mock(return_value=mock_llm)
 
-    with patch("artemis.agents.planner.planner.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.planner.planner.get_llm", return_value=mock_llm):
         await node(state)
 
         assert mock_llm.astream.called

@@ -14,7 +14,7 @@
 
 """Failure classification and circuit breaking for video model calls.
 
-Thin media-aware extension of :mod:`artemis.llm.reliability`, which owns the
+Thin media-aware extension of :mod:`omnipilot.llm.reliability`, which owns the
 generic taxonomy and circuit breaker.  This module adds the media-processing
 category and the ``should_split`` recovery decision (bisecting long clips).
 """

@@ -42,7 +42,9 @@ impl Default for AndroidAdapterConfig {
     fn default() -> Self {
         Self {
             device_id: std::env::var("ANDROID_DEVICE").ok(),
-            adb_path: std::env::var("ADB_PATH").ok().or_else(|| Some("adb".to_string())),
+            adb_path: std::env::var("ADB_PATH")
+                .ok()
+                .or_else(|| Some("adb".to_string())),
         }
     }
 }
@@ -127,10 +129,7 @@ impl Default for AndroidAdapter {
 
 #[async_trait]
 impl AdapterService for AndroidAdapter {
-    async fn initialize(
-        &self,
-        params: InitializeParams,
-    ) -> Result<InitializeResult, RpcError> {
+    async fn initialize(&self, params: InitializeParams) -> Result<InitializeResult, RpcError> {
         if params.token != *self.token {
             return Err(RpcError {
                 code: omnipilot_protocol::error::UNAUTHORIZED,

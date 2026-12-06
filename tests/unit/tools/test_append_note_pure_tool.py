@@ -97,7 +97,7 @@ async def test_append_note_pure_callable_execution(mock_ctx, tmp_path):
 async def test_append_note_pure_execution_failure(mock_ctx):
     """Verify error handling when append_note_content fails."""
     with patch(
-        "artemis.tools.scratchpad.append_note_content",
+        "omnipilot.tools.scratchpad.append_note_content",
         side_effect=PermissionError("Permission denied"),
     ):
         result = await append_note_pure.execute(

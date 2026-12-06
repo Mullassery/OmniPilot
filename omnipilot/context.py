@@ -122,7 +122,7 @@ class ArtemisContext(DeviceClientAccessors, BaseModel):
     adb_client: Any | None = None
     ui_adb_client: Any | None = None
     adb_task_registry: Any | None = None
-    """Per-task ADB background-task registry (``artemis.tools.command_tool``).
+    """Per-task ADB background-task registry (``omnipilot.tools.command_tool``).
     Created lazily on first ADB tool use; killed at task end."""
 
     execution_setup: ExecutionSetup | None = None
@@ -135,7 +135,7 @@ class ArtemisContext(DeviceClientAccessors, BaseModel):
     background_jobs: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
     pending_checkpoints: list[Any] = Field(default_factory=list)
-    """Queued :class:`~artemis.graph.checkpoints.PendingCheckpoint` entries.
+    """Queued :class:`~omnipilot.graph.checkpoints.PendingCheckpoint` entries.
     ``_process_plan_write`` only enqueues; ``execution_check_node`` spawns after
     the turn's step is recorded so the evidence anchor points at a real step."""
     checkpoint_tasks: dict[str, Any] = Field(default_factory=dict)
@@ -175,23 +175,23 @@ class ArtemisContext(DeviceClientAccessors, BaseModel):
     _video_circuit_breaker: Any | None = PrivateAttr(default=None)
     _mobile_controller: Any | None = PrivateAttr(default=None)
     _active_driver: Any | None = PrivateAttr(default=None)
-    """Cached device driver singleton (artemis.drivers.factory.get_driver)."""
+    """Cached device driver singleton (omnipilot.drivers.factory.get_driver)."""
     mcp_client_ctx: Any | None = None
     mcp_session: Any | None = None
     action_session: Any | None = None
-    """In-process unified action MCP session (artemis.mcp.action_session)."""
+    """In-process unified action MCP session (omnipilot.mcp.action_session)."""
     actuator: Any | None = None
-    """Optional actuator backend override (artemis.mcp.actuators). ``None`` selects
+    """Optional actuator backend override (omnipilot.mcp.actuators). ``None`` selects
     the default AdbActuator; installing e.g. a robot-arm backend happens here."""
 
     step_memory: Any | None = None
-    """Shared :class:`~artemis.memory.step_memory.StepMemoryService` composition
+    """Shared :class:`~omnipilot.memory.step_memory.StepMemoryService` composition
     root (history redesign §6.2). Created on first use via
-    ``artemis.memory.ensure_step_memory``; Flash and Pro profiles share one
+    ``omnipilot.memory.ensure_step_memory``; Flash and Pro profiles share one
     instance so summary jobs, retries, and flush semantics are unified."""
 
     transcript_ledger: Any | None = None
-    """Session :class:`~artemis.memory.transcript.TranscriptLedger` for the Pro
+    """Session :class:`~omnipilot.memory.transcript.TranscriptLedger` for the Pro
     operator's transcript prompt path (``agent.memory.transcript.enabled``).
     Lives beside ``step_memory``; the State never carries message payloads."""
 

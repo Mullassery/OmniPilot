@@ -102,11 +102,11 @@ async def test_explorer_run():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
         patch("pathlib.Path.exists", return_value=True),
@@ -189,11 +189,11 @@ async def test_explorer_submit_answer():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
         patch("pathlib.Path.exists", return_value=True),
@@ -335,11 +335,11 @@ async def test_explorer_submit_answer_self_correction():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
         patch("pathlib.Path.exists", return_value=True),
@@ -423,14 +423,14 @@ async def test_explorer_initial_visual_marking():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
-        patch("artemis.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
+        patch("omnipilot.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
         patch("pathlib.Path.exists", return_value=True),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch("builtins.open", custom_open),
@@ -514,14 +514,14 @@ async def test_explorer_initial_visual_marking_previous_screenshot():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
-        patch("artemis.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
+        patch("omnipilot.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
         patch("pathlib.Path.exists", return_value=True),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch("builtins.open", custom_open),
@@ -602,14 +602,14 @@ async def test_explorer_initial_visual_marking_previous_screenshot_no_ui_tree():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
-        patch("artemis.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
+        patch("omnipilot.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
         patch("pathlib.Path.exists", return_value=True),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch("builtins.open", custom_open),
@@ -700,14 +700,14 @@ async def test_explorer_initial_visual_marking_previous_screenshot_ocr_fusion():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
-        patch("artemis.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
+        patch("omnipilot.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
         patch("pathlib.Path.exists", return_value=True),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch("builtins.open", custom_open),
@@ -804,23 +804,23 @@ async def test_explorer_initial_visual_marking_previous_screenshot_on_the_fly_oc
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.perform_ocr",
+            "omnipilot.agents.explorer.run_setup.perform_ocr",
             new_callable=AsyncMock,
             return_value=mock_ocr_result,
         ) as mock_perform_ocr,
         patch(
-            "artemis.agents.explorer.run_setup.is_ocr_configured",
+            "omnipilot.agents.explorer.run_setup.is_ocr_configured",
             return_value=True,
         ),
-        patch("artemis.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
+        patch("omnipilot.agents.explorer.run_setup.draw_dots") as mock_draw_dots,
         patch("pathlib.Path.exists", return_value=True),
         patch("pathlib.Path.read_text", return_value=mock_prompt),
         patch("builtins.open", custom_open),
@@ -929,11 +929,11 @@ async def test_explorer_denylisted_tool():
 
     with (
         patch(
-            "artemis.agents.explorer.explorer.genai.Client",
+            "omnipilot.agents.explorer.explorer.genai.Client",
             return_value=mock_client,
         ),
         patch(
-            "artemis.agents.explorer.run_setup.StorageManager",
+            "omnipilot.agents.explorer.run_setup.StorageManager",
             return_value=mock_storage,
         ),
         patch("pathlib.Path.exists", return_value=True),
@@ -1014,7 +1014,7 @@ async def test_explorer_inspect_region():
         patch("cv2.imwrite", return_value=True) as mock_imwrite,
         patch("pathlib.Path.mkdir") as mock_mkdir,
         patch("glob.glob", return_value=[]),
-        patch("artemis.agents.explorer.perception_tools.settings") as mock_settings,
+        patch("omnipilot.agents.explorer.perception_tools.settings") as mock_settings,
     ):
         mock_settings.TRACES_PATH = pathlib.Path("/tmp/traces")
         res = await explorer.exec_inspect_region(
@@ -1181,13 +1181,13 @@ async def test_explorer_ask_perception_tool():
     mock_draw_dots = MagicMock()
 
     with (
-        patch("artemis.agents.explorer.run_setup.StorageManager") as storage_cls,
+        patch("omnipilot.agents.explorer.run_setup.StorageManager") as storage_cls,
         patch(
-            "artemis.agents.explorer.perception_tools._run_object_detection",
+            "omnipilot.agents.explorer.perception_tools._run_object_detection",
             return_value=mock_detector_res,
         ),
-        patch("artemis.agents.explorer.perception_tools.draw_dots", mock_draw_dots),
-        patch("artemis.utils.visualization.draw_dots", mock_draw_dots),
+        patch("omnipilot.agents.explorer.perception_tools.draw_dots", mock_draw_dots),
+        patch("omnipilot.utils.visualization.draw_dots", mock_draw_dots),
         patch("pathlib.Path.mkdir"),
         patch("glob.glob", return_value=[]),
         patch("builtins.open", mock_open(read_data=b'{"templates": []}')),

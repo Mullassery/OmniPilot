@@ -37,3 +37,31 @@ def test_session_list_harvest_rechecks_worker_liveness(tmp_path):
         assert repository.harvest_orphaned_sessions(["external-live"]) == 0
 
     assert repository.get_session_status("external-live") == "running"
+
+
+def test_terminal_status_is_recorded_when_worker_died_before_creating_row(tmp_path):
+    """A worker that exits during startup must still leave a terminal row.
+
+    Otherwise GET /api/sessions/{id} stays 404 and SDK pollers wait for a
+    task that already failed.
+    """
+    db_path = tmp_path / "sessions.db"
+    repository = SessionRepository(db_path)
+
+    assert repository.get_session_status("never-started") is None
+    assert repository.record_terminal_status("never-started", "failed", 5.0) is True
+    assert repository.get_session_status("never-started") == "failed"
+
+
+def test_terminal_status_updates_an_existing_row_without_duplicating(tmp_path):
+    db_path = tmp_path / "sessions.db"
+    repository = SessionRepository(db_path)
+    _insert_running_session(db_path, "running-task", 444)
+
+    assert repository.record_terminal_status("running-task", "completed", 9.0) is True
+    assert repository.get_session_status("running-task") == "completed"
+    with db_session(db_path) as conn:
+        count = conn.execute(
+            "SELECT COUNT(*) FROM sessions WHERE session_id = ?", ("running-task",)
+        ).fetchone()[0]
+    assert count == 1

@@ -14,7 +14,7 @@
 
 """replay_steps: full replay of a step range, exactly as the executing agent saw it.
 
-Each step is rendered with :func:`~artemis.utils.task_tree.render_step_replay`
+Each step is rendered with :func:`~omnipilot.utils.task_tree.render_step_replay`
 (``T+mm:ss`` step header, ``[Screen]`` description, reasoning, every
 non-internal tool call with name / arguments / result, the executed action,
 safety-net interception and the execution result). Two loose bounds keep one tool result finite (config

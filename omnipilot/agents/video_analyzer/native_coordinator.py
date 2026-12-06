@@ -16,7 +16,7 @@
 
 Extracted from ``video_analyzer.py`` as a pure structural split.  Patchable
 collaborators are looked up late through the facade module so
-``mock.patch("artemis.agents.video_analyzer.video_analyzer.<name>")`` targets
+``mock.patch("omnipilot.agents.video_analyzer.video_analyzer.<name>")`` targets
 keep working.
 """
 

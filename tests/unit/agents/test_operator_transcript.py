@@ -168,7 +168,7 @@ async def test_transcript_mode_two_turns_build_four_regions(tmp_path):
     captured: list = []
     mock_llm = _no_action_llm(captured)
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
 
         # Turn 1
@@ -238,7 +238,7 @@ async def test_transcript_tail_marks_per_turn_notices_ephemeral():
     ctx = _transcript_ctx()
     captured: list = []
     mock_llm = _no_action_llm(captured)
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
         await node(
             _transcript_state(
@@ -280,7 +280,7 @@ async def test_transcript_actionless_turn_commits_without_validator_message():
     captured: list = []
     mock_llm = _no_action_llm(captured)
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
         await node(_transcript_state())
         # Planner-rejected turns clear structured_decisions: no validator ran.
@@ -317,7 +317,7 @@ async def test_transcript_cold_start_builds_restored_history_block(tmp_path):
     captured: list = []
     mock_llm = _no_action_llm(captured)
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
         await node(_transcript_state())
 
@@ -340,7 +340,7 @@ async def test_flag_off_keeps_legacy_two_message_build_and_no_ledger():
     captured: list = []
     mock_llm = _no_action_llm(captured)
 
-    with patch("artemis.agents.operator.operator.get_llm", return_value=mock_llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=mock_llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=False))
         await node(_transcript_state())
 

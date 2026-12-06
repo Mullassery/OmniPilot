@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tests for argv handling in ``python -m artemis.main``.
+"""Tests for argv handling in ``python -m omnipilot.main``.
 
 Only a free-text goal is rewritten into ``run <goal>``; registered commands
 and root options are passed through unchanged.

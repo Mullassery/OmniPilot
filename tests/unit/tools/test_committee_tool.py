@@ -127,11 +127,11 @@ class TestCommitteeTool(unittest.IsolatedAsyncioTestCase):
             # Patch get_llm and the actual tool functions to avoid real calls
             with (
                 patch(
-                    "artemis.tools.committee_tool.get_llm",
+                    "omnipilot.tools.committee_tool.get_llm",
                     side_effect=mock_get_llm,
                 ),
                 patch(
-                    "artemis.tools.committee_tool.trace_langchain_tool",
+                    "omnipilot.tools.committee_tool.trace_langchain_tool",
                     side_effect=lambda t, ctx: t,
                 ),
             ):
@@ -290,11 +290,11 @@ async def _run_committee_with_history_tool(tmp_path, history_tool):
 
     with (
         patch(
-            "artemis.tools.committee_tool.get_llm",
+            "omnipilot.tools.committee_tool.get_llm",
             side_effect=lambda ctx, name, temperature=None: members[name],
         ),
-        patch("artemis.tools.committee_tool.get_history_tools", return_value=[history_tool]),
-        patch("artemis.tools.committee_tool.trace_langchain_tool", side_effect=lambda t, ctx: t),
+        patch("omnipilot.tools.committee_tool.get_history_tools", return_value=[history_tool]),
+        patch("omnipilot.tools.committee_tool.trace_langchain_tool", side_effect=lambda t, ctx: t),
     ):
         tool = get_ask_committee_tool(ctx)
         from omnipilot.data_engine.trace import CURRENT_TRACE_ID

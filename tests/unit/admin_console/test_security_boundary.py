@@ -81,7 +81,7 @@ async def test_server_status_omits_lifecycle_token_and_metadata():
 @pytest.mark.asyncio
 async def test_videos_endpoint_refuses_dotenv_and_non_video_files():
     async with _client() as ac:
-        for target in (".env", "pyproject.toml", "artemis/__init__.py"):
+        for target in (".env", "pyproject.toml", "omnipilot/__init__.py"):
             res = await ac.get(f"/videos/{target}")
             assert res.status_code in (403, 404), target
             assert "API_KEY" not in res.text

@@ -15,7 +15,7 @@
 """Contract layer between actuator backends and the agent-facing tool surface.
 
 This module is the single place that declares *what a backend must provide*. It sits
-between the actuator implementations (``artemis/mcp/actuators/``) and the agents that
+between the actuator implementations (``omnipilot/mcp/actuators/``) and the agents that
 consume tools, so that a backend -- ADB today, a robot arm tomorrow -- can omit tools
 it cannot perform, and add tools nobody anticipated, without any agent knowing.
 
@@ -29,7 +29,7 @@ Two rules govern the split between required and optional:
    unvetted fast-action burst.)
 2. Everything else is OPTIONAL, because every other prompt reference lives in a tool
    enumeration slot or a self-contained instruction block that the assembly layer
-   (``artemis/agents/prompt_assembly.py``) renders conditionally. An optional tool that
+   (``omnipilot/agents/prompt_assembly.py``) renders conditionally. An optional tool that
    a backend does not implement disappears from the declarations *and* from the prompt,
    so it costs the model nothing.
 

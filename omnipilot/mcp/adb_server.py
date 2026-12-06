@@ -205,7 +205,7 @@ def _get_controller(device_serial: str | None = None):
 
 # Shared with the in-process actuator layer; this stdio server keeps its legacy
 # pixel-space contract for external MCP clients, but the element/focus logic has a
-# single implementation in artemis.mcp.actuators.adb.
+# single implementation in omnipilot.mcp.actuators.adb.
 from omnipilot.mcp.actuators.adb import (  # noqa: E402  pylint: disable=wrong-import-position
     ensure_focus_at_coords as _ensure_focus_at_coords,
 )

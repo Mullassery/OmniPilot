@@ -92,7 +92,7 @@ async def test_object_detection_direct_execution_success():
     }
 
     with patch(
-        "artemis.tools.object_detection_tool._run_object_detection",
+        "omnipilot.tools.object_detection_tool._run_object_detection",
         AsyncMock(return_value=expected_result),
     ) as mock_run:
         result = await object_detection(
@@ -120,7 +120,7 @@ async def test_operator_object_detection_direct_execution_with_state():
     }
 
     with patch(
-        "artemis.tools.object_detection_tool._run_object_detection",
+        "omnipilot.tools.object_detection_tool._run_object_detection",
         AsyncMock(return_value=expected_result),
     ) as mock_run:
         result = await operator_object_detection(
@@ -164,7 +164,7 @@ async def test_object_detection_exception_handling():
     mock_ctx.data_engine = None
 
     with patch(
-        "artemis.tools.object_detection_tool._run_object_detection",
+        "omnipilot.tools.object_detection_tool._run_object_detection",
         AsyncMock(side_effect=RuntimeError("Model inference timeout")),
     ):
         result = await object_detection(

@@ -201,7 +201,7 @@ async def test_search_logs_direct_execution(mock_ctx):
     """Verify direct execution of SearchLogsTool."""
     mock_log_output = "line 1: FATAL: crash occurred\nline 2: normal"
     with patch(
-        "artemis.tools.mobile.search_logs.fetch_and_filter_logs",
+        "omnipilot.tools.mobile.search_logs.fetch_and_filter_logs",
         return_value=mock_log_output,
     ) as mock_fetch:
         result = await search_logs.execute(
@@ -226,7 +226,7 @@ async def test_search_logs_direct_execution(mock_ctx):
 async def test_search_logs_default_args(mock_ctx):
     """Verify search_logs defaults lines to 10000 and context_lines to 0."""
     with patch(
-        "artemis.tools.mobile.search_logs.fetch_and_filter_logs",
+        "omnipilot.tools.mobile.search_logs.fetch_and_filter_logs",
         return_value="info line\nerror line",
     ) as mock_fetch:
         result = await search_logs.execute(
@@ -245,7 +245,7 @@ async def test_search_logs_default_args(mock_ctx):
 async def test_search_logs_exception_handling(mock_ctx):
     """Verify error handling when searching logs raises an exception."""
     with patch(
-        "artemis.tools.mobile.search_logs.fetch_and_filter_logs",
+        "omnipilot.tools.mobile.search_logs.fetch_and_filter_logs",
         side_effect=RuntimeError("Device unreachable"),
     ):
         result = await search_logs.execute(ctx=mock_ctx, keyword="test")
@@ -256,7 +256,7 @@ async def test_search_logs_exception_handling(mock_ctx):
 async def test_search_logs_callable_execution(mock_ctx):
     """Verify invoking search_logs directly as a callable."""
     with patch(
-        "artemis.tools.mobile.search_logs.fetch_and_filter_logs",
+        "omnipilot.tools.mobile.search_logs.fetch_and_filter_logs",
         return_value="NullPointerException in activity",
     ):
         result = await search_logs(ctx=mock_ctx, keyword="NullPointer", context_lines=0)
@@ -270,7 +270,7 @@ async def test_get_search_logs_tool_langchain_ainvoke(mock_ctx):
     assert tool.name == "search_logs"
 
     with patch(
-        "artemis.tools.mobile.search_logs.fetch_and_filter_logs",
+        "omnipilot.tools.mobile.search_logs.fetch_and_filter_logs",
         return_value="critical error detected",
     ) as mock_fetch:
         result = await tool.ainvoke({"keyword": "critical", "lines": 2000})

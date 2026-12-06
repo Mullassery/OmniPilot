@@ -31,7 +31,7 @@ def _clear_path_overrides(monkeypatch):
 def test_installed_package_keeps_mutable_state_out_of_site_packages(tmp_path, monkeypatch):
     _clear_path_overrides(monkeypatch)
     installed_root = tmp_path / "site-packages"
-    (installed_root / "artemis").mkdir(parents=True)
+    (installed_root / "omnipilot").mkdir(parents=True)
     user_app_dir = tmp_path / "user-data" / "artemis"
 
     monkeypatch.setattr(paths, "ROOT_DIR", installed_root)
@@ -49,8 +49,8 @@ def test_installed_package_keeps_mutable_state_out_of_site_packages(tmp_path, mo
 def test_source_checkout_preserves_workspace_defaults(tmp_path, monkeypatch):
     _clear_path_overrides(monkeypatch)
     source_root = tmp_path / "checkout"
-    (source_root / "artemis").mkdir(parents=True)
-    (source_root / "pyproject.toml").write_text("[project]\nname='artemis'\n", encoding="utf-8")
+    (source_root / "omnipilot").mkdir(parents=True)
+    (source_root / "pyproject.toml").write_text("[project]\nname='omnipilot'\n", encoding="utf-8")
 
     monkeypatch.setattr(paths, "ROOT_DIR", source_root)
     # A developer machine may carry a real user-level port file; the source
@@ -69,7 +69,7 @@ def test_source_checkout_preserves_workspace_defaults(tmp_path, monkeypatch):
 def test_installed_ipc_never_writes_site_packages_legacy_file(tmp_path, monkeypatch):
     _clear_path_overrides(monkeypatch)
     installed_root = tmp_path / "site-packages"
-    (installed_root / "artemis").mkdir(parents=True)
+    (installed_root / "omnipilot").mkdir(parents=True)
     user_app_dir = tmp_path / "user-data" / "artemis"
     temp_dir = tmp_path / "temp"
 

@@ -14,10 +14,10 @@
 
 """Perception and vision tool implementations for the Explorer agent.
 
-Split out of ``artemis.agents.explorer.explorer``: the ``exec_*`` tool method
+Split out of ``omnipilot.agents.explorer.explorer``: the ``exec_*`` tool method
 group plus its search helpers, packaged as a mixin consumed by ``Explorer``.
 Text search, the coordinate audit and the OCR inventory all answer from the
-run's in-memory :class:`~artemis.agents.explorer.screen_index.ScreenIndex`;
+run's in-memory :class:`~omnipilot.agents.explorer.screen_index.ScreenIndex`;
 no Data Engine round trip is involved, so an unsynced frame never degrades
 to "no UI data".
 """

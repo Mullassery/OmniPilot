@@ -118,7 +118,7 @@ async def test_save_note_with_state_tool_message(mock_ctx, tmp_path):
 async def test_save_note_execution_failure(mock_ctx):
     """Verify error handling when saving note fails."""
     with patch(
-        "artemis.tools.scratchpad.save_note_content",
+        "omnipilot.tools.scratchpad.save_note_content",
         side_effect=PermissionError("Permission denied"),
     ):
         result = await save_note.execute(

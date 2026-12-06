@@ -61,7 +61,7 @@ def load_operator_prompts() -> dict[str, str]:
 #
 # The orderings below reproduce the historical prompt wording exactly; with the full
 # tool set the rendered output is byte-identical to the pre-assembly literals. See
-# artemis/agents/prompt_assembly.py for the assembly rationale.
+# omnipilot/agents/prompt_assembly.py for the assembly rationale.
 
 _PRE_DECISION_HELPER_TOOLS = ("ask_explorer", "ask_diagnoser", "video_analyzer")
 _PRE_DECISION_ADB_TOOLS = ("run_adb_command", "manage_task")
@@ -150,7 +150,7 @@ class PromptBuilder:
         self.human_parts = []
         self.human_footer = None
         #: Indices into ``human_parts`` of blocks that only matter this turn (see
-        #: ``artemis.memory.transcript.EPHEMERAL_BLOCKS_KEY``).
+        #: ``omnipilot.memory.transcript.EPHEMERAL_BLOCKS_KEY``).
         self.ephemeral_indices: list[int] = []
 
     def add_system_text(self, text: str):

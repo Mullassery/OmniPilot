@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Backward compatibility layer for legacy artemis.controllers module.
-All new development should use artemis.drivers instead.
+"""Backward compatibility layer for legacy omnipilot.controllers module.
+All new development should use omnipilot.drivers instead.
 """
 
 from omnipilot.drivers.base import BaseDeviceDriver, KeyCode, ScreenData, SwipeDirection

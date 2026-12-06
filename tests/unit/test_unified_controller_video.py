@@ -321,7 +321,7 @@ async def test_unified_controller_start_recording(mock_ctx, tmp_path):
 
     with patch("asyncio.create_subprocess_exec", AsyncMock(return_value=mock_proc)):
         with patch(
-            "artemis.controllers.unified_controller.get_android_display_state",
+            "omnipilot.controllers.unified_controller.get_android_display_state",
             AsyncMock(return_value=(0, 1080, 2424)),
         ):
             with patch("asyncio.sleep", AsyncMock()):
@@ -365,11 +365,11 @@ async def test_unified_controller_stop_recording(mock_ctx, tmp_path):
 
     with (
         patch(
-            "artemis.controllers.unified_controller.remux_recording_to_mp4",
+            "omnipilot.controllers.unified_controller.remux_recording_to_mp4",
             AsyncMock(side_effect=lambda src, dst: (dst.write_bytes(b"mp4 content"), True)[1]),
         ),
         patch(
-            "artemis.controllers.unified_controller.write_recording_manifest",
+            "omnipilot.controllers.unified_controller.write_recording_manifest",
             AsyncMock(return_value=tmp_path / "recording.json"),
         ),
     ):
@@ -404,7 +404,7 @@ async def test_unified_controller_extract_segment_metadata(mock_ctx, tmp_path):
     set_active_session("emulator-5554", session)
 
     with patch(
-        "artemis.controllers.unified_controller.render_timeline_clip",
+        "omnipilot.controllers.unified_controller.render_timeline_clip",
         AsyncMock(side_effect=lambda src, s, e, dst: dst.write_bytes(b"segment mp4") or True),
     ):
         res = await controller.extract_segment_metadata(start_time=2.0, end_time=8.0)
@@ -436,7 +436,7 @@ async def test_segment_cache_is_scoped_to_recording_generation(mock_ctx, tmp_pat
     render = AsyncMock(
         side_effect=lambda source, start, end, output: output.write_bytes(b"clip") or True
     )
-    with patch("artemis.controllers.unified_controller.render_timeline_clip", render):
+    with patch("omnipilot.controllers.unified_controller.render_timeline_clip", render):
         first = await controller.extract_segment_metadata(2.0, 8.0)
         cached = await controller.extract_segment_metadata(2.0, 8.0)
         session.generation = 1
@@ -520,11 +520,11 @@ async def test_unified_controller_crash_recovery_and_multi_segment(mock_ctx, tmp
 
     with (
         patch(
-            "artemis.controllers.unified_controller.remux_recording_to_mp4",
+            "omnipilot.controllers.unified_controller.remux_recording_to_mp4",
             AsyncMock(side_effect=lambda src, dst: (dst.write_bytes(b"final mp4"), True)[1]),
         ),
         patch(
-            "artemis.controllers.unified_controller.write_recording_manifest",
+            "omnipilot.controllers.unified_controller.write_recording_manifest",
             AsyncMock(return_value=tmp_path / "recording.json"),
         ),
     ):
@@ -569,7 +569,7 @@ async def test_unified_controller_timeline_alignment(mock_ctx, tmp_path):
         return True
 
     with patch(
-        "artemis.controllers.unified_controller.render_timeline_clip",
+        "omnipilot.controllers.unified_controller.render_timeline_clip",
         AsyncMock(side_effect=mock_trim),
     ):
         # Agent asks for system time range [5.0s, 10.0s]
@@ -671,7 +671,7 @@ async def test_start_recording_anchors_timeline_to_first_frame(mock_ctx, tmp_pat
     with (
         patch("asyncio.create_subprocess_exec", AsyncMock(return_value=proc)),
         patch(
-            "artemis.controllers.unified_controller.get_android_display_state",
+            "omnipilot.controllers.unified_controller.get_android_display_state",
             AsyncMock(return_value=(0, 1080, 2424)),
         ),
     ):
@@ -754,10 +754,10 @@ async def test_stop_recording_passes_session_offsets_to_manifest(mock_ctx, tmp_p
     manifest = AsyncMock(return_value=tmp_path / "recording.json")
     with (
         patch(
-            "artemis.controllers.unified_controller.remux_recording_to_mp4",
+            "omnipilot.controllers.unified_controller.remux_recording_to_mp4",
             AsyncMock(side_effect=lambda src, dst: (dst.write_bytes(b"mp4"), True)[1]),
         ),
-        patch("artemis.controllers.unified_controller.write_recording_manifest", manifest),
+        patch("omnipilot.controllers.unified_controller.write_recording_manifest", manifest),
     ):
         res = await controller.stop_video_recording()
 

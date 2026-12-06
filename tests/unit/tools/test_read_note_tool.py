@@ -131,7 +131,7 @@ async def test_read_note_not_found(mock_ctx):
 async def test_read_note_other_error(mock_ctx):
     """Verify error handling for unexpected exceptions."""
     with patch(
-        "artemis.tools.scratchpad.read_note_content",
+        "omnipilot.tools.scratchpad.read_note_content",
         side_effect=ValueError("Corrupted data"),
     ):
         result = await read_note.execute(ctx=mock_ctx, key="bad_note")

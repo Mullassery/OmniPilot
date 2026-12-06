@@ -19,7 +19,7 @@ call.  Every provider/transport exception is converted into a ``Failure``
 carrying explicit recovery decisions, and every retry loop in the codebase is
 expected to consult ``retry_policy_for`` instead of inventing its own rules.
 
-The taxonomy was promoted from ``artemis.agents.video_analyzer.reliability``
+The taxonomy was promoted from ``omnipilot.agents.video_analyzer.reliability``
 (which now extends it with media-specific categories) so that the same
 classification and circuit-breaker quality applies to every agent call, not
 just the video pipeline.

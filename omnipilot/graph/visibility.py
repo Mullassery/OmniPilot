@@ -14,7 +14,7 @@
 
 """Per-node State visibility manifests with test-time enforcement.
 
-``extra="forbid"`` on :class:`~artemis.graph.state.State` catches ghost
+``extra="forbid"`` on :class:`~omnipilot.graph.state.State` catches ghost
 *writes*; ghost *reads* (``getattr(state, key, default)`` silently returning
 the default) can only be caught by policing reads against a declared manifest.
 

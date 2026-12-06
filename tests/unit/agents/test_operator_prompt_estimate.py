@@ -89,7 +89,7 @@ def _llm(captured: list, usage_metadata=None):
 async def test_operator_records_an_estimate_when_the_provider_reports_no_usage():
     ctx = _ctx()
     captured: list = []
-    with patch("artemis.agents.operator.operator.get_llm", return_value=_llm(captured)):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=_llm(captured)):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
         await node(_state())
 
@@ -110,7 +110,7 @@ async def test_operator_measured_usage_calibrates_the_ledger_ratio():
         captured,
         usage_metadata={"input_tokens": 50_000, "output_tokens": 10, "total_tokens": 50_010},
     )
-    with patch("artemis.agents.operator.operator.get_llm", return_value=llm):
+    with patch("omnipilot.agents.operator.operator.get_llm", return_value=llm):
         node = OperatorNode(ctx, transcript_config=MemoryTranscriptConfig(enabled=True))
         await node(_state())
 

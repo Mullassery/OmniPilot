@@ -19,7 +19,7 @@ The most common "device shows Connected but ARTEMIS cannot observe it" failure
 is UIAutomator not answering (screenshot / hierarchy dump hangs), which today
 only surfaces as a failed task. :func:`smoke_test_device` performs exactly the
 observation the ``mobile_get_device_state`` MCP tool performs -- build (or reuse)
-the cached device controller through ``artemis.mcp.adb_server._get_controller``
+the cached device controller through ``omnipilot.mcp.adb_server._get_controller``
 and call ``controller.get_screen_data()`` -- and reports a structured verdict
 with concrete repair guidance instead of raising.
 

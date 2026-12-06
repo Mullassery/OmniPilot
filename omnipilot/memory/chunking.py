@@ -251,7 +251,7 @@ def _strip_code_fences(text: str) -> str:
 def _visual_summary_marker() -> str:
     """Header the scrub edge writes above a resolved visual summary.
 
-    Imported lazily: ``context_compressor`` imports ``artemis.memory``, so a
+    Imported lazily: ``context_compressor`` imports ``omnipilot.memory``, so a
     module-level import here would close an import cycle.
     """
     from omnipilot.agents.flash.context_compressor import HISTORY_SUMMARY_PREFIX
@@ -266,7 +266,7 @@ class StepCapsuleLens(StepLens):
     the mechanical step lines (step number, session offset, action,
     controller result, visual transition, notes written, injected
     instruction) followed by the turn's transcript exactly as the operator
-    saw it (:func:`artemis.memory.transcript.render_turn_transcript`). The
+    saw it (:func:`omnipilot.memory.transcript.render_turn_transcript`). The
     flat ``steps`` list is kept beside ``turns`` for the machine checks and
     as the rendering fallback when a segment carries no transcript (e.g. a
     chunk built without a live ledger). The rendered summary string is the

@@ -18,7 +18,7 @@ A lightweight, conflict-free alternative to UIAutomator2: it never takes the
 singleton ``UiAutomationConnection``, so it runs alongside Mobly, Appium and
 Espresso. This class only speaks the helper's HTTP API. Installing, enabling,
 port forwarding, the session token and hot-plug recovery live in
-:mod:`artemis.runtime.helper_manager`; this client asks the manager for a
+:mod:`omnipilot.runtime.helper_manager`; this client asks the manager for a
 session lazily and hands transport failures back to it once.
 
 The screen-data contract is byte-for-byte the one :class:`UIAutomatorClient`

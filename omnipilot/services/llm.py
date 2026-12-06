@@ -115,7 +115,7 @@ _MAX_TOTAL_RETRY_ATTEMPTS = 8
 def _get_current_data_engine():
     if _CURRENT_DATA_ENGINE is not None:
         return _CURRENT_DATA_ENGINE
-    engine_module = sys.modules.get("artemis.data_engine.engine")
+    engine_module = sys.modules.get("omnipilot.data_engine.engine")
     return getattr(engine_module, "_CURRENT_DATA_ENGINE", None) if engine_module else None
 
 
@@ -389,7 +389,7 @@ async def _run_with_recovery[T](
 ) -> T:
     """Execute one LLM call under the classified retry / pause / breaker policy.
 
-    Failure handling is decided per category (see artemis.llm.reliability):
+    Failure handling is decided per category (see omnipilot.llm.reliability):
 
     - Retryable categories back off per policy; each retry is recorded for UI
       transparency via _record_llm_retry.

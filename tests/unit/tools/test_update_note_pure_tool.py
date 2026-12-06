@@ -78,7 +78,7 @@ async def test_update_note_pure_with_warning(mock_ctx, tmp_path):
     save_note_content(tmp_path, "fuzzy_note", "Target String")
 
     with patch(
-        "artemis.tools.scratchpad.update_note_content",
+        "omnipilot.tools.scratchpad.update_note_content",
         return_value="Fuzzy match applied",
     ):
         result = await update_note_pure.execute(

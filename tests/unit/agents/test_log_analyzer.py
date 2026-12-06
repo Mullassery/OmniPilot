@@ -57,7 +57,7 @@ async def test_agent_loop_tool_message_status_is_structural(result, expected_sta
     messages = [SystemMessage(content="s"), HumanMessage(content="h")]
 
     with patch(
-        "artemis.agents.log_analyzer.log_analyzer.acomplete",
+        "omnipilot.agents.log_analyzer.log_analyzer.acomplete",
         new=AsyncMock(side_effect=[tool_turn, final_turn]),
     ):
         outcome = await node._run_agent_loop(

@@ -30,7 +30,7 @@ from types import FrameType
 # Bootstrap sys.path to allow running from any CWD
 _current_p = Path(__file__).resolve().parent
 while _current_p != _current_p.parent:
-    if (_current_p / "pyproject.toml").exists() or (_current_p / "artemis").is_dir():
+    if (_current_p / "pyproject.toml").exists() or (_current_p / "omnipilot").is_dir():
         _workspace_root = _current_p
         break
     _current_p = _current_p.parent

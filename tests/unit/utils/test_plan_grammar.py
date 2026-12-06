@@ -247,7 +247,7 @@ def test_prompts_carry_the_single_sourced_grammar():
     """Drift guard: the prompts that teach the plan format must splice in the
     machine-enforced grammar spec and reference the formal continuous tag,
     and must no longer key loop protection on Exit wording."""
-    agents_dir = Path(__file__).resolve().parents[3] / "artemis" / "agents"
+    agents_dir = Path(__file__).resolve().parents[3] / "omnipilot" / "agents"
 
     planner_raw = (agents_dir / "planner" / "planner.json").read_text(encoding="utf-8")
     operator_raw = (agents_dir / "operator" / "operator.json").read_text(encoding="utf-8")

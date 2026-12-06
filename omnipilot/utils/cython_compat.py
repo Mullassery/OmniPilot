@@ -20,7 +20,7 @@ With ``USE_CYTHON=1``, methods defined in a class body compile to
 
 The models in ``third_party/`` are not compiled but still need the setting:
 compiled Artemis subclasses inherit their ``model_config``, for example
-``artemis.config.llm.LLMConfig`` from ``LLMConfigBase``.
+``omnipilot.config.llm.LLMConfig`` from ``LLMConfigBase``.
 """
 
 

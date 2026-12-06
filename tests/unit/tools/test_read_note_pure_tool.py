@@ -102,7 +102,7 @@ async def test_read_note_pure_not_found(mock_ctx):
 async def test_read_note_pure_other_error(mock_ctx):
     """Verify error handling when read_note_content raises an exception."""
     with patch(
-        "artemis.tools.scratchpad.read_note_content",
+        "omnipilot.tools.scratchpad.read_note_content",
         side_effect=OSError("Disk error"),
     ):
         result = await read_note_pure.execute(ctx=mock_ctx, key="err_note")

@@ -58,18 +58,18 @@ def host_env(tmp_path, monkeypatch, clean_ide_env):
     venv_python.write_bytes(b"")
     traces = tmp_path / "traces"
 
-    monkeypatch.setattr("artemis.config.paths.ROOT_DIR", tmp_path)
-    monkeypatch.setattr("artemis.config.paths.get_env_file", lambda: tmp_path / ".env")
-    monkeypatch.setattr("artemis.config.paths.get_default_traces_path", lambda: traces)
-    monkeypatch.setattr("artemis.config.paths.is_source_checkout", lambda: True)
+    monkeypatch.setattr("omnipilot.config.paths.ROOT_DIR", tmp_path)
+    monkeypatch.setattr("omnipilot.config.paths.get_env_file", lambda: tmp_path / ".env")
+    monkeypatch.setattr("omnipilot.config.paths.get_default_traces_path", lambda: traces)
+    monkeypatch.setattr("omnipilot.config.paths.is_source_checkout", lambda: True)
     monkeypatch.setattr(sys, "executable", str(venv_python))
 
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_standalone_forced", lambda: False)
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_artemis_daemon", lambda: True)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_standalone_forced", lambda: False)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_artemis_daemon", lambda: True)
     monkeypatch.setattr(
-        "artemis.runtime.daemon_client.daemon_log_path", lambda: tmp_path / "daemon.log"
+        "omnipilot.runtime.daemon_client.daemon_log_path", lambda: tmp_path / "daemon.log"
     )
-    monkeypatch.setattr("artemis.runtime.server_lifecycle.is_port_in_use", lambda *a, **k: True)
+    monkeypatch.setattr("omnipilot.runtime.server_lifecycle.is_port_in_use", lambda *a, **k: True)
     return tmp_path
 
 
@@ -111,7 +111,7 @@ async def test_consistent_host_passes(host_env):
 
 @pytest.mark.asyncio
 async def test_daemon_port_held_by_other_process_warns(host_env, monkeypatch):
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_artemis_daemon", lambda: False)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_artemis_daemon", lambda: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -125,8 +125,8 @@ async def test_daemon_port_held_by_other_process_warns(host_env, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_daemon_not_running_and_port_free_is_informational(host_env, monkeypatch):
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_artemis_daemon", lambda: False)
-    monkeypatch.setattr("artemis.runtime.server_lifecycle.is_port_in_use", lambda *a, **k: False)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_artemis_daemon", lambda: False)
+    monkeypatch.setattr("omnipilot.runtime.server_lifecycle.is_port_in_use", lambda *a, **k: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -138,8 +138,8 @@ async def test_daemon_not_running_and_port_free_is_informational(host_env, monke
 
 @pytest.mark.asyncio
 async def test_standalone_mode_skips_daemon_probe(host_env, monkeypatch):
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_standalone_forced", lambda: True)
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_artemis_daemon", lambda: False)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_standalone_forced", lambda: True)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_artemis_daemon", lambda: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -293,7 +293,7 @@ async def test_missing_venv_warns_with_uv_sync(host_env, monkeypatch):
 @pytest.mark.asyncio
 async def test_unwritable_traces_dir_fails_even_with_other_warnings(host_env, monkeypatch):
     monkeypatch.setattr(host_probe, "directory_is_writable", lambda _p: (False, "denied"))
-    monkeypatch.setattr("artemis.runtime.daemon_client.is_artemis_daemon", lambda: False)
+    monkeypatch.setattr("omnipilot.runtime.daemon_client.is_artemis_daemon", lambda: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -324,7 +324,7 @@ async def test_wheel_install_without_venv_is_not_a_venv_warning(host_env, monkey
     host_probe.project_venv_python(host_env).unlink()
     system_python = host_env / "system-python.exe"
     monkeypatch.setattr(sys, "executable", str(system_python))
-    monkeypatch.setattr("artemis.config.paths.is_source_checkout", lambda: False)
+    monkeypatch.setattr("omnipilot.config.paths.is_source_checkout", lambda: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -347,7 +347,7 @@ async def test_wheel_install_ignores_stray_venv_next_to_site_packages(host_env, 
     other = host_env / "other-python.exe"
     other.write_bytes(b"")
     monkeypatch.setattr(sys, "executable", str(other))
-    monkeypatch.setattr("artemis.config.paths.is_source_checkout", lambda: False)
+    monkeypatch.setattr("omnipilot.config.paths.is_source_checkout", lambda: False)
 
     result = await IntegrationHostProbe().probe()
 
@@ -361,7 +361,7 @@ async def test_wheel_install_ignores_stray_venv_next_to_site_packages(host_env, 
 async def test_source_checkout_without_venv_still_warns_with_uv_sync(host_env, monkeypatch):
     host_probe.project_venv_python(host_env).unlink()
     monkeypatch.setattr(sys, "executable", str(host_env / "system-python.exe"))
-    monkeypatch.setattr("artemis.config.paths.is_source_checkout", lambda: True)
+    monkeypatch.setattr("omnipilot.config.paths.is_source_checkout", lambda: True)
 
     result = await IntegrationHostProbe().probe()
 
@@ -380,7 +380,7 @@ async def test_traces_path_creation_error_becomes_fail_not_crash(host_env, monke
     def denied():
         raise PermissionError(13, "Permission denied", str(host_env / "traces"))
 
-    monkeypatch.setattr("artemis.config.paths.get_default_traces_path", denied)
+    monkeypatch.setattr("omnipilot.config.paths.get_default_traces_path", denied)
     monkeypatch.setenv("ARTEMIS_TRACES_DIR", str(host_env / "ro" / "traces"))
 
     result = await IntegrationHostProbe().probe()
@@ -400,14 +400,14 @@ async def test_traces_path_creation_error_becomes_fail_not_crash(host_env, monke
 
 
 def test_intended_traces_path_mirrors_selection_without_mkdir(tmp_path, monkeypatch):
-    monkeypatch.setattr("artemis.config.paths.ROOT_DIR", tmp_path)
+    monkeypatch.setattr("omnipilot.config.paths.ROOT_DIR", tmp_path)
     monkeypatch.delenv("ARTEMIS_TRACES_DIR", raising=False)
 
-    monkeypatch.setattr("artemis.config.paths._use_user_app_dir", lambda: False)
+    monkeypatch.setattr("omnipilot.config.paths._use_user_app_dir", lambda: False)
     assert host_probe.intended_traces_path() == tmp_path / "traces"
 
-    monkeypatch.setattr("artemis.config.paths._use_user_app_dir", lambda: True)
-    monkeypatch.setattr("artemis.config.paths.get_app_dir", lambda: tmp_path / "app")
+    monkeypatch.setattr("omnipilot.config.paths._use_user_app_dir", lambda: True)
+    monkeypatch.setattr("omnipilot.config.paths.get_app_dir", lambda: tmp_path / "app")
     assert host_probe.intended_traces_path() == tmp_path / "app" / "traces"
 
     monkeypatch.setenv("ARTEMIS_TRACES_DIR", str(tmp_path / "env-traces"))

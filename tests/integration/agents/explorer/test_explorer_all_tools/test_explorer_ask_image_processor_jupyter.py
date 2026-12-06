@@ -165,7 +165,7 @@ print("saved crop from", intermediate_dir)
     with (
         patch.object(PythonExecutor, "execute", wrapped_execute),
         patch(
-            "artemis.agents.image_processor.image_processor.get_llm",
+            "omnipilot.agents.image_processor.image_processor.get_llm",
             return_value=mock_llm,
         ),
     ):

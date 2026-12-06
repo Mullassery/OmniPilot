@@ -64,7 +64,7 @@ def run_tuning_summary(config: AgentConfig, profile: str | None) -> dict[str, st
 
     The SDK config carries the Checker switches as flat flags; fold them back
     into a :class:`CheckerConfig` so the ladder classification stays single-
-    sourced in ``artemis.config``. Returns ``None`` for Flash runs.
+    sourced in ``omnipilot.config``. Returns ``None`` for Flash runs.
     """
     return run_tuning_for_profile(
         profile,

@@ -43,9 +43,9 @@ class StepLens:
     failure) and return ``None``/raise to signal a failed attempt.
 
     Two lens altitudes exist in the redesign (§5): the step-level visual
-    transition lens (:class:`~artemis.agents.flash.summarizer.VisualStepSummarizer`
+    transition lens (:class:`~omnipilot.agents.flash.summarizer.VisualStepSummarizer`
     keeps it inlined as its ``_attempt`` for compatibility) and the chunk-level
-    :class:`~artemis.memory.chunking.StepCapsuleLens`.
+    :class:`~omnipilot.memory.chunking.StepCapsuleLens`.
     """
 
     name = "lens"
@@ -69,7 +69,7 @@ class StepMemoryService:
        through an alias map so message-level consumers need no migration.
     5. Bounded concurrency: at most ``max_concurrency`` attempts run at once.
     6. Detached tracing: every job runs inside
-       :func:`~artemis.data_engine.trace.detached_trace`, so a lens's model
+       :func:`~omnipilot.data_engine.trace.detached_trace`, so a lens's model
        calls never attach to the trace span (the operator's step) that was
        current when the job was submitted — no lens needs to know.
 

@@ -17,7 +17,7 @@
 The contract is deliberately tier-agnostic: the Operator, Validator and Flash
 runner receive the same tool name, description and argument schema whichever
 Explorer tier the user configured.  Tier behavior lives in
-:mod:`artemis.agents.explorer.tiers`.
+:mod:`omnipilot.agents.explorer.tiers`.
 """
 
 ASK_EXPLORER_TOOL_NAME = "ask_explorer"

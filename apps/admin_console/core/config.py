@@ -14,7 +14,7 @@
 
 """Admin Console configuration facade.
 
-All configuration and path management is centralized in `artemis.config`.
+All configuration and path management is centralized in `omnipilot.config`.
 This module re-exports common constants for full backward compatibility.
 """
 

@@ -40,7 +40,7 @@ async def test_ask_vision_coder_success():
     mock_coder_instance.run = AsyncMock(return_value=vision_coder_outcome)
 
     with patch(
-        "artemis.agents.image_processor.image_processor.ImageProcessor",
+        "omnipilot.agents.image_processor.image_processor.ImageProcessor",
         return_value=mock_coder_instance,
     ):
         # Retrieve the tool

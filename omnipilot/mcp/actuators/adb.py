@@ -45,7 +45,7 @@ __all__ = ["AdbActuator", "find_element_at_coords", "ensure_focus_at_coords"]
 def find_element_at_coords(elements: list[dict], x: int, y: int) -> dict | None:
     """Finds the smallest (leaf-most) focusable element containing pixel [x, y].
 
-    Moved from ``artemis.mcp.adb_server`` so both the stdio server and in-process
+    Moved from ``omnipilot.mcp.adb_server`` so both the stdio server and in-process
     actuator share one implementation.
     """
     matching_element = None
@@ -78,7 +78,7 @@ async def ensure_focus_at_coords(controller, x: int, y: int) -> str | None:
     """Ensures the element at pixel [x, y] is focused, tapping only if needed.
 
     Returns an error string on failure, ``None`` on success. Moved from
-    ``artemis.mcp.adb_server``.
+    ``omnipilot.mcp.adb_server``.
     """
     try:
         elements = await controller.get_ui_elements()

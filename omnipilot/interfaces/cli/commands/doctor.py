@@ -15,7 +15,7 @@
 """System, environment, and device diagnostics (artemis doctor).
 
 The command renders the same readiness probes the web console's device wizard
-and the ``mobile_diagnose`` MCP tool run (:mod:`artemis.core.diagnostics`), so
+and the ``mobile_diagnose`` MCP tool run (:mod:`omnipilot.core.diagnostics`), so
 the terminal, the browser and the IDE agree on one verdict. Only two rows are
 CLI-specific and not engine probes: Node.js/npm and the Showcase UI build.
 """

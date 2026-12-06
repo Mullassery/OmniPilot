@@ -74,7 +74,7 @@ class ScrubEdgeCompressor:
        heavy blocks behind ``strip_markers`` (the UI element list; for Pro
        also the plan recitation) are cut at their marker with the text before
        the marker kept, and every content block whose index is listed under
-       :data:`~artemis.memory.transcript.EPHEMERAL_BLOCKS_KEY` in the
+       :data:`~omnipilot.memory.transcript.EPHEMERAL_BLOCKS_KEY` in the
        message's ``additional_kwargs`` (reminders, hints, per-turn notices)
        is removed. Only the live observation therefore ever carries an
        indexed element list: a stale ``[n]`` index from an older screen can

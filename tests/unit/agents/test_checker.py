@@ -213,13 +213,13 @@ async def test_checkpoint_entry_never_touches_live_screen():
     response.tool_calls = []
 
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
         patch(
-            "artemis.agents.checker.checker.acomplete",
+            "omnipilot.agents.checker.checker.acomplete",
             new=AsyncMock(return_value=response),
         ),
         patch(
-            "artemis.agents.checker.checker._capture_final_screen",
+            "omnipilot.agents.checker.checker._capture_final_screen",
             new=AsyncMock(return_value=(None, "SHOULD NOT BE CALLED")),
         ) as capture_mock,
     ):
@@ -248,13 +248,13 @@ async def test_final_entry_captures_live_screen():
     response.tool_calls = []
 
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
         patch(
-            "artemis.agents.checker.checker.acomplete",
+            "omnipilot.agents.checker.checker.acomplete",
             new=AsyncMock(return_value=response),
         ),
         patch(
-            "artemis.agents.checker.checker._capture_final_screen",
+            "omnipilot.agents.checker.checker._capture_final_screen",
             new=AsyncMock(return_value=("b64img", "elements")),
         ) as capture_mock,
     ):
@@ -315,8 +315,8 @@ async def _run_with_screenshot(tmp_path, provider):
     llm, acomplete = _screenshot_then_verdict(provider)
 
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
-        patch("artemis.agents.checker.checker.acomplete", new=acomplete),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.acomplete", new=acomplete),
     ):
         report = await run_checkpoint_check(
             ctx,
@@ -384,8 +384,8 @@ async def test_replay_steps_result_is_a_plain_tool_message(tmp_path):
         "google", {"name": "replay_steps", "args": {"start_step": 3}, "id": "tc-replay"}
     )
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
-        patch("artemis.agents.checker.checker.acomplete", new=acomplete),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.acomplete", new=acomplete),
     ):
         await run_checkpoint_check(
             ctx,
@@ -475,8 +475,8 @@ async def test_checker_persists_its_streamed_turns_as_timestamped_segments(tmp_p
         return CheckReport(verdicts=[])
 
     with (
-        patch("artemis.agents.checker.checker._run_check_loop", side_effect=loop),
-        patch("artemis.agents.checker.checker.build_checker_tools", return_value=[]),
+        patch("omnipilot.agents.checker.checker._run_check_loop", side_effect=loop),
+        patch("omnipilot.agents.checker.checker.build_checker_tools", return_value=[]),
     ):
         await run_checkpoint_check(
             ctx,
@@ -518,10 +518,10 @@ async def test_final_entry_persists_transcript_even_when_the_loop_fails(tmp_path
         raise RuntimeError("provider down")
 
     with (
-        patch("artemis.agents.checker.checker._run_check_loop", side_effect=loop),
-        patch("artemis.agents.checker.checker.build_checker_tools", return_value=[]),
+        patch("omnipilot.agents.checker.checker._run_check_loop", side_effect=loop),
+        patch("omnipilot.agents.checker.checker.build_checker_tools", return_value=[]),
         patch(
-            "artemis.agents.checker.checker._capture_final_screen",
+            "omnipilot.agents.checker.checker._capture_final_screen",
             AsyncMock(return_value=(None, "")),
         ),
         pytest.raises(RuntimeError),
@@ -552,8 +552,8 @@ async def test_no_transcript_without_attempt_id_or_streamed_text(tmp_path):
         _stream(ctx, "turn-1", "text")
         return CheckReport(verdicts=[])
 
-    with patch("artemis.agents.checker.checker.build_checker_tools", return_value=[]):
-        with patch("artemis.agents.checker.checker._run_check_loop", side_effect=talkative):
+    with patch("omnipilot.agents.checker.checker.build_checker_tools", return_value=[]):
+        with patch("omnipilot.agents.checker.checker._run_check_loop", side_effect=talkative):
             await run_checkpoint_check(
                 ctx,
                 check_items=[_ci(text="x")],
@@ -561,7 +561,7 @@ async def test_no_transcript_without_attempt_id_or_streamed_text(tmp_path):
                 goal="g",
                 subgoal_text="G",
             )
-        with patch("artemis.agents.checker.checker._run_check_loop", side_effect=silent):
+        with patch("omnipilot.agents.checker.checker._run_check_loop", side_effect=silent):
             await run_checkpoint_check(
                 ctx,
                 check_items=[_ci(text="x")],
@@ -684,10 +684,10 @@ async def _final_check_human_text(ctx) -> str:
     acomplete_mock = AsyncMock(return_value=response)
 
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
-        patch("artemis.agents.checker.checker.acomplete", new=acomplete_mock),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.acomplete", new=acomplete_mock),
         patch(
-            "artemis.agents.checker.checker._capture_final_screen",
+            "omnipilot.agents.checker.checker._capture_final_screen",
             new=AsyncMock(return_value=(None, "elements")),
         ),
     ):
@@ -766,9 +766,9 @@ async def test_check_loop_tool_message_status_is_structural(result, expected_sta
     messages = [SystemMessage(content="s"), HumanMessage(content="h")]
 
     with (
-        patch("artemis.agents.checker.checker.get_llm", return_value=llm),
+        patch("omnipilot.agents.checker.checker.get_llm", return_value=llm),
         patch(
-            "artemis.agents.checker.checker.acomplete",
+            "omnipilot.agents.checker.checker.acomplete",
             new=AsyncMock(side_effect=[tool_turn, final_turn]),
         ),
     ):

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Unit tests for the unified artemis.config package."""
+"""Unit tests for the unified omnipilot.config package."""
 
 from pathlib import Path
 import tempfile
@@ -50,7 +50,7 @@ from omnipilot.config import (
 def test_paths_and_directories():
     """Verify central path resolution."""
     assert ROOT_DIR.exists()
-    assert (ROOT_DIR / "artemis").exists()
+    assert (ROOT_DIR / "omnipilot").exists()
     assert CONFIG_DIR.exists()
     assert (CONFIG_DIR / "artemis.jsonc").exists()
 
@@ -226,9 +226,9 @@ def test_runtime_state_and_ipc(tmp_path, monkeypatch):
 
     monkeypatch.setattr(urllib.request, "urlopen", MagicMock(side_effect=Exception("offline")))
     ipc_state_file = tmp_path / ".artemis_ipc_port"
-    monkeypatch.setattr("artemis.config.runtime.get_ipc_port_file", lambda: ipc_state_file)
-    monkeypatch.setattr("artemis.config.runtime.ROOT_DIR", tmp_path)
-    monkeypatch.setattr("artemis.config.runtime.get_app_dir", lambda: tmp_path)
+    monkeypatch.setattr("omnipilot.config.runtime.get_ipc_port_file", lambda: ipc_state_file)
+    monkeypatch.setattr("omnipilot.config.runtime.ROOT_DIR", tmp_path)
+    monkeypatch.setattr("omnipilot.config.runtime.get_app_dir", lambda: tmp_path)
     # Test IPC port
     write_ipc_port(49152)
     assert read_ipc_port() == 49152
@@ -273,7 +273,7 @@ def test_planner_validation_builder_and_milestones():
     assert cfg_disabled.disable_planner_validation is True
 
     # Milestone drift detection is threshold-free: any text change counts,
-    # status-only flips never do (see artemis.utils.plan_grammar)
+    # status-only flips never do (see omnipilot.utils.plan_grammar)
     before = parse_plan("- [ ] Tap Login button\n- [ ] Enter password")
     after_minor = parse_plan("- [ ] Tap the Login button\n- [ ] Enter password")
     after_status = parse_plan("- [x] Tap Login button\n- [/] Enter password")
@@ -386,7 +386,7 @@ def test_checker_builder_and_context_propagation():
     mock_task.request.record_trace = False
     mock_task.request.name = "test_task"
     mock_task.request.profile = None
-    with patch("artemis.sdk.agent.DataEngine"):
+    with patch("omnipilot.sdk.agent.DataEngine"):
         agent._prepare_tracing(mock_task, ctx)
 
     assert ctx.execution_setup is not None
@@ -537,7 +537,7 @@ def test_explorer_builder_and_resolution(monkeypatch):
     mock_task.request.record_trace = False
     mock_task.request.name = "explorer_test_task"
     mock_task.request.profile = None
-    with patch("artemis.sdk.agent.DataEngine"):
+    with patch("omnipilot.sdk.agent.DataEngine"):
         agent._prepare_tracing(mock_task, ctx)
 
     assert ctx.execution_setup is not None
@@ -587,7 +587,7 @@ def test_outputter_builder_and_context_propagation():
     mock_task.request.name = "outputter_test_task"
     mock_task.request.profile = None
     mock_task.request.goal = "Test outputter propagation"
-    with patch("artemis.sdk.agent.DataEngine"):
+    with patch("omnipilot.sdk.agent.DataEngine"):
         agent._prepare_tracing(mock_task, ctx)
 
     assert ctx.execution_setup is not None

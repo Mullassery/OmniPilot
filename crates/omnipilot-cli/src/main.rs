@@ -14,13 +14,13 @@
 
 use anyhow::{bail, Context, Result};
 use clap::{Args, Parser, Subcommand, ValueEnum};
+use omnipilot_android::AndroidAdapter;
 use omnipilot_core::{
     Action, Assertion, DeviceId, Platform, RiskLevel, Selector, Target, TaskId, TaskResult,
     TaskSpec, TaskStatus, PROTOCOL_VERSION,
 };
 use omnipilot_engine::{Policy, Runtime, RuntimeConfig, TaskRecord};
 use omnipilot_ios::{IosAdapter, IosAdapterConfig};
-use omnipilot_android::AndroidAdapter;
 use omnipilot_mock::{MockAdapter, DEMO_APP, DEMO_DEVICE_ID};
 use omnipilot_protocol::{protocol_schema, AdapterService, DeviceAdapter};
 use serde::{Deserialize, Serialize};

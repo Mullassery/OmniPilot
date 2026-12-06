@@ -17,7 +17,7 @@
 State model
 -----------
 Every automation task owns one :class:`AdbTaskRegistry` (stored on its
-:class:`~artemis.context.ArtemisContext`).  The registry holds the running
+:class:`~omnipilot.context.ArtemisContext`).  The registry holds the running
 background processes, the recently finished task logs, and the persistent
 terminal environments.  Keeping this per context matters because the MCP
 daemon runs concurrent tasks for different devices inside one process: a

@@ -15,7 +15,7 @@
 """Per-agent policies for rendering compiled history.
 
 Each policy sets the visibility options for
-:func:`artemis.utils.task_tree.build_plan_and_history`. When transcript mode
+:func:`omnipilot.utils.task_tree.build_plan_and_history`. When transcript mode
 is enabled, compressed steps are rendered as chunk blocks.
 
 Chunk views:

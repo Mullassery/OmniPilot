@@ -214,10 +214,10 @@ async def test_perception_node_async_offloading(mock_artemis_ctx, tmp_path):
     mock_screen_data.height = 2400
 
     with (
-        patch("artemis.graph.perception.UnifiedMobileController") as mock_controller_cls,
-        patch("artemis.graph.perception.perform_ocr", new_callable=AsyncMock) as mock_ocr,
-        patch("artemis.graph.perception._detect_status_bar_height", return_value=0),
-        patch("artemis.graph.perception._should_skip_settling", return_value=True),
+        patch("omnipilot.graph.perception.UnifiedMobileController") as mock_controller_cls,
+        patch("omnipilot.graph.perception.perform_ocr", new_callable=AsyncMock) as mock_ocr,
+        patch("omnipilot.graph.perception._detect_status_bar_height", return_value=0),
+        patch("omnipilot.graph.perception._should_skip_settling", return_value=True),
     ):
         mock_controller = mock_controller_cls.return_value
         mock_controller.get_screen_data = AsyncMock(return_value=mock_screen_data)
@@ -377,7 +377,7 @@ async def test_validator_pre_execution_loop_reverted_to_exact_safety_contract(
 
     with (
         patch(
-            "artemis.agents.validator.validator.get_action_session",
+            "omnipilot.agents.validator.validator.get_action_session",
             AsyncMock(return_value=session),
         ),
         patch.object(

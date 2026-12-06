@@ -25,8 +25,8 @@ from omnipilot.agents.explorer.screen_index import ScreenElement, ScreenIndex
 from omnipilot.context import ArtemisContext
 from omnipilot.graph.state import State
 
-RUN_SETUP = "artemis.agents.explorer.run_setup"
-PERCEPTION_TOOLS = "artemis.agents.explorer.perception_tools"
+RUN_SETUP = "omnipilot.agents.explorer.run_setup"
+PERCEPTION_TOOLS = "omnipilot.agents.explorer.perception_tools"
 W, H = 1080, 2400
 
 #: One "Settings" button, two "Send" buttons and two OCR-only texts.
