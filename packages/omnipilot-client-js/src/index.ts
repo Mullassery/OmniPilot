@@ -15,3 +15,16 @@ export {
   type TaskResult,
   type VerificationLevel,
 } from "./models.ts";
+export {
+  CONSENT_SCENARIOS,
+  checkConsentOutcome,
+  fetchDeliveries,
+  runConsentScenario,
+  type ConsentCheck,
+  type ConsentMismatch,
+  type ConsentPurpose,
+  type ConsentRunOptions,
+  type ConsentRunResult,
+  type ConsentScenario,
+  type DeliveryRecord,
+} from "./consent.ts";

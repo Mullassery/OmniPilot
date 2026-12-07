@@ -58,6 +58,34 @@ hand-off. OmniPilot proves the journey completed on the device, then the script 
 PyCustomerHub whether the events from that journey reached the test user's profile.
 Each product stays inside its own boundary; the example is the seam between them.
 
+### Consent journeys
+
+`CONSENT_SCENARIOS` are journeys through an app's consent banner or privacy
+settings: accept all, reject all, analytics only, and withdrawing advertising
+after accepting. Each records the final choice per purpose and the events the
+app emits only after it. `runConsentScenario` has OmniPilot run the journey on
+a device, then reads PyTagShield's delivery log (`GET /api/v1/deliveries`):
+
+- a denied or withdrawn purpose must reach none of its destinations;
+- a granted purpose must reach each of its destinations.
+
+```ts
+import { CONSENT_SCENARIOS, OmniPilotClient, runConsentScenario } from "@omnipilot/client";
+
+const result = await runConsentScenario(new OmniPilotClient(), CONSENT_SCENARIOS[1], {
+  pytagshieldUrl: "http://127.0.0.1:8080",
+  destinations: { ga4: "analytics", meta: "advertising" }, // PyTagShield destination -> purpose
+});
+console.log(result.passed, result.mismatches);
+```
+
+A journey OmniPilot cannot verify on screen fails without checking deliveries.
+`checkConsentOutcome` does the comparison on its own, for deliveries you already
+have. The scenario goals assume the demo app's wording. Adapt `goal` and
+`eventsAfterChoice` to your app. The check covers PyTagShield's routing; what a
+destination does with an event is outside it.
+[`examples/verify-consent-journeys.ts`](examples/verify-consent-journeys.ts) runs all four.
+
 ## Development
 
 ```bash

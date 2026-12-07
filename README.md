@@ -365,7 +365,10 @@ OmniPilot runs a journey  ->  the app's PyCustomerHub SDK emits events
 
 [`packages/omnipilot-client-js/examples/verify-journey-reached-cdp.ts`](packages/omnipilot-client-js/examples/verify-journey-reached-cdp.ts)
 proves both halves: OmniPilot verifies the on-device result, then the script checks
-that the journey's events reached the test user's CDP profile. Product adapters for
+that the journey's events reached the test user's CDP profile. [`verify-consent-journeys.ts`](packages/omnipilot-client-js/examples/verify-consent-journeys.ts)
+does the same for consent: OmniPilot makes each choice in the app's consent banner, and
+PyTagShield's delivery log must show that denied or withdrawn purposes reached no
+destination. Product adapters for
 the stack-level integration live in
 [MullasseryEcosystem](https://github.com/Mullassery/Mullassery/blob/main/README.md).
 
