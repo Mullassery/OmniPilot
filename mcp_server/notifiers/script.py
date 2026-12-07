@@ -77,6 +77,7 @@ class ScriptNotifier(BaseNotifier):
                 .replace("{trace_id}", str(trace_id))
             )
             import shlex
+
             try:
                 argv = shlex.split(cmd)
                 subprocess.run(

@@ -17,7 +17,12 @@ import uuid
 from collections.abc import Mapping
 from typing import Any, Literal, Protocol
 
-from omnipilot_client.errors import NotFoundError, ProtocolError, TaskRejectedError, TaskTimeoutError
+from omnipilot_client.errors import (
+    NotFoundError,
+    ProtocolError,
+    TaskRejectedError,
+    TaskTimeoutError,
+)
 from omnipilot_client.models import Capabilities, Device, TaskHandle, TaskResult
 from omnipilot_client.transport import JsonTransport
 

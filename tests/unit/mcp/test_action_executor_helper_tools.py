@@ -66,7 +66,9 @@ async def test_ask_explorer_runs_the_pipeline_for_the_executor_agent():
     outcome = ExplorerOutcome(
         candidates=[ExplorerCandidate(label="S1", coords=(500, 500), description="Send")]
     )
-    with patch("omnipilot.tools.explorer_tool.locate", new=AsyncMock(return_value=outcome)) as locate:
+    with patch(
+        "omnipilot.tools.explorer_tool.locate", new=AsyncMock(return_value=outcome)
+    ) as locate:
         result = await executor.execute(
             "ask_explorer", {"query": "blue Send button", "context_feedback": "n/a"}, "tc", state
         )
@@ -115,7 +117,9 @@ async def test_ask_explorer_run_failure_is_an_error_result():
 async def test_ask_explorer_accepts_the_legacy_task_description_alias():
     executor = _make_executor()
     outcome = ExplorerOutcome(message="not here")
-    with patch("omnipilot.tools.explorer_tool.locate", new=AsyncMock(return_value=outcome)) as locate:
+    with patch(
+        "omnipilot.tools.explorer_tool.locate", new=AsyncMock(return_value=outcome)
+    ) as locate:
         result = await executor.execute(
             "ask_explorer", {"task_description": "gear icon top-right"}, "tc", _state()
         )

@@ -540,7 +540,10 @@ async def test_langchain_tool_uses_the_operator_presentation(tmp_path):
     def fake_draw_dots(screenshot_path, points, labels, output_path, **kwargs):
         Path(output_path).write_bytes(b"img")
 
-    with explorer_patch, patch("omnipilot.tools.explorer_tool.draw_dots", side_effect=fake_draw_dots):
+    with (
+        explorer_patch,
+        patch("omnipilot.tools.explorer_tool.draw_dots", side_effect=fake_draw_dots),
+    ):
         tool = get_ask_explorer_tool(ctx)
         result = await tool.ainvoke(
             {"query": "Find buttons", "context_feedback": "", "state": state}
@@ -577,7 +580,10 @@ async def test_run_explorer_logic_replay_shim_returns_operator_blocks(tmp_path):
     def fake_draw_dots(screenshot_path, points, labels, output_path, **kwargs):
         Path(output_path).write_bytes(b"img")
 
-    with explorer_patch, patch("omnipilot.tools.explorer_tool.draw_dots", side_effect=fake_draw_dots):
+    with (
+        explorer_patch,
+        patch("omnipilot.tools.explorer_tool.draw_dots", side_effect=fake_draw_dots),
+    ):
         result = await _run_explorer_logic(ctx, state, "B", "", version="ultra")
 
     assert instance.run.await_args.kwargs["version"] == "ultra"

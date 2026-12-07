@@ -18,8 +18,8 @@ use async_trait::async_trait;
 use chrono::Utc;
 use omnipilot_core::{
     Action, ActionOutcome, ActionStatus, AdapterInfo, AdapterLimits, AppState, Bounds, Capability,
-    ClientInfo, DeviceId, DeviceInfo, DeviceStatus, Element, ErrorCode, LogEntry, Observation,
-    OmniError, Platform, Screenshot, Size, SnapshotId, SupportLevel,
+    DeviceId, DeviceInfo, DeviceStatus, Element, ErrorCode, LogEntry, Observation, OmniError,
+    Platform, Screenshot, Size, SnapshotId, SupportLevel,
 };
 use omnipilot_protocol::{
     ActParams, AdapterService, CancelParams, DeviceAdapter, InitializeParams, InitializeResult,
@@ -49,7 +49,7 @@ impl Default for AndroidAdapterConfig {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 struct AndroidState {
     initialized: bool,
     session_id: Option<omnipilot_core::SessionId>,
@@ -57,23 +57,16 @@ struct AndroidState {
     seq: u64,
 }
 
-impl Default for AndroidState {
-    fn default() -> Self {
-        Self {
-            initialized: false,
-            session_id: None,
-            logs: Vec::new(),
-            seq: 0,
-        }
-    }
-}
-
 #[derive(Clone)]
 pub struct AndroidAdapter {
     state: Arc<Mutex<AndroidState>>,
     token: Arc<String>,
     device: DeviceInfo,
+    // ADB plumbing for the real-device path (roadmap); unused by the
+    // simulated adapter today.
+    #[allow(dead_code)]
     adb: String,
+    #[allow(dead_code)]
     device_id: Option<String>,
 }
 
@@ -109,6 +102,7 @@ impl AndroidAdapter {
         }
     }
 
+    #[allow(dead_code)] // real-device path (roadmap)
     async fn adb_shell(&self, args: &[&str]) -> anyhow::Result<String> {
         let mut cmd = Command::new(&self.adb);
         if let Some(serial) = &self.device_id {
@@ -153,7 +147,7 @@ impl AdapterService for AndroidAdapter {
             });
         }
         state.initialized = true;
-        state.session_id = Some(params.session_id.clone());
+        state.session_id = Some(params.session_id);
         let info = AdapterInfo {
             name: "omnipilot-android".to_string(),
             version: "0.1.0".to_string(),
@@ -225,7 +219,7 @@ impl AdapterService for AndroidAdapter {
                 activity: None,
                 foreground: true,
             }),
-            screen: self.device.screen.clone(),
+            screen: self.device.screen,
             elements,
             screenshot: Some(screenshot),
             hierarchy_truncated: false,
@@ -263,8 +257,8 @@ impl AdapterService for AndroidAdapter {
         let entries: Vec<LogEntry> = state
             .logs
             .iter()
-            .cloned()
             .take(params.limit.unwrap_or(u32::MAX) as usize)
+            .cloned()
             .collect();
         Ok(LogsResult { entries })
     }
@@ -365,7 +359,7 @@ impl DeviceAdapter for AndroidAdapter {
                 activity: None,
                 foreground: true,
             }),
-            screen: self.device.screen.clone(),
+            screen: self.device.screen,
             elements,
             screenshot,
             hierarchy_truncated: false,
@@ -397,7 +391,7 @@ impl DeviceAdapter for AndroidAdapter {
                 "not initialized".to_string(),
             ));
         }
-        let entries: Vec<LogEntry> = state.logs.iter().cloned().take(limit).collect();
+        let entries: Vec<LogEntry> = state.logs.iter().take(limit).cloned().collect();
         Ok(entries)
     }
 

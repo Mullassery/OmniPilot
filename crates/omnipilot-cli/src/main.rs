@@ -22,7 +22,7 @@ use omnipilot_core::{
 use omnipilot_engine::{Policy, Runtime, RuntimeConfig, TaskRecord};
 use omnipilot_ios::{IosAdapter, IosAdapterConfig};
 use omnipilot_mock::{MockAdapter, DEMO_APP, DEMO_DEVICE_ID};
-use omnipilot_protocol::{protocol_schema, AdapterService, DeviceAdapter};
+use omnipilot_protocol::{protocol_schema, DeviceAdapter};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -406,7 +406,7 @@ async fn run(args: RunArgs, json: bool) -> Result<()> {
             result
         }
         Platform::Android => {
-            let mut adapter = if let Some(device) = args.device.as_deref() {
+            let adapter = if let Some(device) = args.device.as_deref() {
                 AndroidAdapter::with_token(
                     "omnipilot-android-token",
                     omnipilot_android::AndroidAdapterConfig {

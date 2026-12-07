@@ -27,7 +27,12 @@ from omnipilot.context import ArtemisContext
 from omnipilot.data_engine.trace import trace
 from omnipilot.graph.state import State
 from omnipilot.llm.structured import ParseFailure, content_to_text, parse_structured
-from omnipilot.services.llm import acomplete, get_llm, invoke_llm_with_timeout_message, with_fallback
+from omnipilot.services.llm import (
+    acomplete,
+    get_llm,
+    invoke_llm_with_timeout_message,
+    with_fallback,
+)
 from omnipilot.tools.scratchpad import (
     get_append_note_tool_pure,
     get_list_notes_tool_pure,

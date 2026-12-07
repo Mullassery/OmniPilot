@@ -76,18 +76,12 @@ class McpClient:
         return self._read_response(request_id)
 
     def notify(self, method: str, params: dict[str, Any] | None = None) -> None:
-        self._send(
-            {"jsonrpc": "2.0", "method": method, "params": params or {}}
-        )
+        self._send({"jsonrpc": "2.0", "method": method, "params": params or {}})
 
     def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
-        result = self.request(
-            "tools/call", {"name": name, "arguments": arguments}
-        )
+        result = self.request("tools/call", {"name": name, "arguments": arguments})
         texts = [
-            block["text"]
-            for block in result.get("content", [])
-            if block.get("type") == "text"
+            block["text"] for block in result.get("content", []) if block.get("type") == "text"
         ]
         if result.get("isError"):
             raise RuntimeError("\n".join(texts))
@@ -181,9 +175,7 @@ def main() -> int:
             status = record["status"]
             if status in {"completed", "failed", "cancelled"}:
                 result = record.get("result") or {}
-                print(
-                    f"Finished: status={status} verified={result.get('verified')}"
-                )
+                print(f"Finished: status={status} verified={result.get('verified')}")
                 print(result.get("summary", "No summary recorded"))
                 return 0 if result.get("verified") else 1
             time.sleep(0.2)

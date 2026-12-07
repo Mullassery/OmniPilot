@@ -87,7 +87,9 @@ def test_find_server_pids_from_metadata(tmp_path, monkeypatch):
 
 def test_get_server_status_offline(monkeypatch):
     """Verify get_server_status returns correct structure when server is offline."""
-    monkeypatch.setattr("omnipilot.runtime.server_lifecycle.is_port_in_use", lambda port, **k: False)
+    monkeypatch.setattr(
+        "omnipilot.runtime.server_lifecycle.is_port_in_use", lambda port, **k: False
+    )
     monkeypatch.setattr("omnipilot.runtime.server_lifecycle.find_server_pids", lambda port: [])
     monkeypatch.setattr("omnipilot.runtime.server_lifecycle.read_server_info", lambda: None)
 
@@ -119,7 +121,9 @@ def test_get_server_status_online(monkeypatch):
 
 def test_stop_server_when_not_running(monkeypatch):
     """Verify stop_server returns early when no server is running."""
-    monkeypatch.setattr("omnipilot.runtime.server_lifecycle.is_port_in_use", lambda port, **k: False)
+    monkeypatch.setattr(
+        "omnipilot.runtime.server_lifecycle.is_port_in_use", lambda port, **k: False
+    )
     monkeypatch.setattr("omnipilot.runtime.server_lifecycle.find_server_pids", lambda port: [])
 
     success, msg, stopped = stop_server(8000)
@@ -167,7 +171,9 @@ def test_stop_server_prefers_graceful_shutdown(monkeypatch):
     monkeypatch.setattr(
         "omnipilot.runtime.server_lifecycle.DeviceExecutionLock.cleanup_stale_locks", lambda: 0
     )
-    monkeypatch.setattr("omnipilot.runtime.server_lifecycle.clear_server_info", lambda **kwargs: None)
+    monkeypatch.setattr(
+        "omnipilot.runtime.server_lifecycle.clear_server_info", lambda **kwargs: None
+    )
 
     success, msg, stopped = stop_server(9123)
 
@@ -202,7 +208,9 @@ def test_stop_server_terminates_tree(monkeypatch):
         lambda: 1,
     )
     reconcile = MagicMock(return_value=1)
-    monkeypatch.setattr("omnipilot.runtime.server_lifecycle._reconcile_orphaned_sessions", reconcile)
+    monkeypatch.setattr(
+        "omnipilot.runtime.server_lifecycle._reconcile_orphaned_sessions", reconcile
+    )
 
     success, msg, stopped = stop_server(8000)
     assert success is True

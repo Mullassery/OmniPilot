@@ -61,7 +61,9 @@ app.command(name="doctor", help="Check system prerequisites, device status, and 
     doctor_command
 )
 app.command(name="batch", help="Execute a batch sequence of automation tasks.")(batch_command)
-app.command(name="mcp", help="Start the OmniPilot Model Context Protocol (MCP) server.")(mcp_command)
+app.command(name="mcp", help="Start the OmniPilot Model Context Protocol (MCP) server.")(
+    mcp_command
+)
 app.add_typer(server_app, name="server", help="Cloud Run proxy and web dashboard server.")
 app.add_typer(trace_app, name="trace", help="Inspect and query execution traces.")
 app.add_typer(
