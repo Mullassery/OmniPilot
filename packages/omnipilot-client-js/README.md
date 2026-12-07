@@ -7,7 +7,8 @@ JavaScript and one submitted from Python look the same to the scheduler.
 It runs anywhere `fetch` exists: Node 18+, Deno, Bun and browsers.
 
 ```bash
-npm install @omnipilot/client
+# Not yet published to npm; install from a checkout:
+npm install /path/to/OmniPilot/packages/omnipilot-client-js
 ```
 
 ```ts

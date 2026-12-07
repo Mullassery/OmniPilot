@@ -157,6 +157,28 @@ async def run_task(request: RunRequest):
         )
         raise HTTPException(status_code=409, detail=detail)
 
+    probed_serial = (
+        (device_probe.metadata.get("active_device") or {}).get("serial") if device_probe else None
+    )
+    if not request.device_serial and not probed_serial:
+        # Nothing in the task path boots a device, so a task admitted while
+        # adb reports no attached device can only fail later. Reject it at
+        # admission with the same shape as an unknown explicit serial. An
+        # indeterminate enumeration (None: adb missing or blipping) still
+        # fails open, as above.
+        try:
+            devices = await device_pool.try_list_devices_async()
+        except Exception:
+            devices = None
+        if devices is not None and not devices:
+            return {
+                "status": "rejected",
+                "error": "No Android device or emulator is connected. Start one, then submit again.",
+                "tasks": [],
+                "enqueued_count": 0,
+                "total_queued": len(state.queue_tasks),
+            }
+
     if device_probe and device_probe.metadata.get("active_device"):
         verified_serial = device_probe.metadata["active_device"].get("serial")
         # Only auto-selected targets may be re-bound to the probed device. An

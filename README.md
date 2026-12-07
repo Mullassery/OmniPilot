@@ -325,6 +325,9 @@ front door used by SDKs, CI jobs and the rest of the MarTech stack. It queues
 goals per device, runs each one in an isolated worker (`python -m omnipilot.main`),
 and records a terminal status for every admitted task, including tasks whose
 worker exits during startup (for example, a missing model key or no device).
+A submission with no `device_serial` while adb reports no attached device is
+answered `{"status": "rejected", "error": "No Android device or emulator is connected..."}`
+instead of being queued to fail; if adb cannot be queried the task is admitted as before.
 
 ```bash
 uv sync --all-packages
@@ -334,7 +337,7 @@ uv run omnipilot-admin --port 8000          # POST /api/run, GET /api/sessions/{
 | Client | Install | Source |
 | --- | --- | --- |
 | Python | `pip install omnipilot-client` | [`packages/omnipilot-client`](packages/omnipilot-client) |
-| JavaScript / TypeScript | `npm install @omnipilot/client` | [`packages/omnipilot-client-js`](packages/omnipilot-client-js) |
+| JavaScript / TypeScript | `npm install ./packages/omnipilot-client-js` (not yet on npm) | [`packages/omnipilot-client-js`](packages/omnipilot-client-js) |
 
 Both clients send the same wire format: a client-generated task id as `session_id`
 (retries are idempotent) and the same terminal statuses. Both fall back to the live

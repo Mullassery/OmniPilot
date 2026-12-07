@@ -226,3 +226,34 @@ async def test_explicit_device_proceeds_when_enumeration_is_indeterminate(monkey
     enqueue_tasks.assert_awaited_once()
     _, kwargs = enqueue_tasks.call_args
     assert kwargs.get("device_serial") == "pixel-10"
+
+
+@pytest.mark.asyncio
+async def test_run_task_rejects_when_adb_reports_no_devices(monkeypatch):
+    enqueue_tasks = AsyncMock()
+    monkeypatch.setattr(
+        tasks.readiness_engine, "run_device_submission_probe", AsyncMock(return_value=None)
+    )
+    monkeypatch.setattr(tasks.device_pool, "try_list_devices_async", AsyncMock(return_value=[]))
+    monkeypatch.setattr(tasks.task_queue_service, "enqueue_tasks", enqueue_tasks)
+
+    result = await tasks.run_task(RunRequest(goal="Open Settings"))
+
+    assert result["status"] == "rejected"
+    assert "No Android device" in result["error"]
+    enqueue_tasks.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_run_task_fails_open_when_device_enumeration_is_indeterminate(monkeypatch):
+    enqueue_tasks = AsyncMock(return_value={"status": "queued", "tasks": [{}]})
+    monkeypatch.setattr(
+        tasks.readiness_engine, "run_device_submission_probe", AsyncMock(return_value=None)
+    )
+    monkeypatch.setattr(tasks.device_pool, "try_list_devices_async", AsyncMock(return_value=None))
+    monkeypatch.setattr(tasks.task_queue_service, "enqueue_tasks", enqueue_tasks)
+
+    result = await tasks.run_task(RunRequest(goal="Open Settings"))
+
+    assert result["status"] == "queued"
+    enqueue_tasks.assert_awaited_once()
