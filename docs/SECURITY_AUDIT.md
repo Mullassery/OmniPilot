@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - OmniPilot
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/OmniPilot
+**Repository:** https://github.com/Mullassery/OmniPilot
 **Total Findings:** 99
 
 ## Summary
