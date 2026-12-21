@@ -14,13 +14,24 @@
 </p>
 
 <p align="center">
-  <a href="../OmniPilot/actions/workflows/rust.yml"><img alt="Rust CI" src="https://img.shields.io/github/actions/workflow/status/Mullassery/OmniPilot/rust.yml?style=flat-square&label=rust" /></a>
+  <!-- badges:start -->
+  <a href="https://pypi.org/project/omnipilot/"><img alt="PyPI Version" src="https://img.shields.io/pypi/v/omnipilot?logo=pypi&logoColor=white" /></a>
+  <a href="https://pypistats.org/packages/omnipilot"><img alt="PyPI Downloads" src="https://img.shields.io/pypi/dm/omnipilot?label=downloads%2Fmonth&logo=pypi&logoColor=white" /></a>
+  <a href="https://pypi.org/project/omnipilot/"><img alt="Python Versions" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
+  <a href="https://github.com/Mullassery/OmniPilot/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Mullassery/OmniPilot" /></a>
+  <br/>
+  <a href="https://github.com/Mullassery/OmniPilot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Mullassery/OmniPilot/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
   <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange?style=flat-square" />
-  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" />
   <img alt="Rust 1.90+" src="https://img.shields.io/badge/rust-1.90%2B-000000?style=flat-square&logo=rust" />
   <img alt="MCP native" src="https://img.shields.io/badge/MCP-native-8A2BE2?style=flat-square" />
   <img alt="iOS: XCUITest" src="https://img.shields.io/badge/iOS-XCUITest-000000?style=flat-square&logo=apple" />
   <img alt="Android: in progress" src="https://img.shields.io/badge/Android-planned-3DDC84?style=flat-square&logo=android" />
+  <br/>
+  <a href="https://github.com/Mullassery/OmniPilot/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Mullassery/OmniPilot?style=social" /></a>
+  <a href="https://github.com/Mullassery/OmniPilot/forks"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/Mullassery/OmniPilot?style=social" /></a>
+  <a href="https://github.com/Mullassery/OmniPilot/commits/main"><img alt="Last Commit" src="https://img.shields.io/github/last-commit/Mullassery/OmniPilot" /></a>
+  <a href="https://github.com/Mullassery/OmniPilot/issues"><img alt="Open Issues" src="https://img.shields.io/github/issues/Mullassery/OmniPilot" /></a>
+  <!-- badges:end -->
 </p>
 
 > **Alpha, built in public.** The Rust engine, CLI, MCP server, and verified mock
