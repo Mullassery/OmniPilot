@@ -12,9 +12,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import logging
 import os
+import secrets
 from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings
+
+logger = logging.getLogger(__name__)
+
+# Environments where a throwaway signing key and the mock OTP are acceptable.
+DEVELOPMENT_ENVS = frozenset({"development", "dev", "local", "test"})
+
+# Signing keys that have been published (in this repository) and so cannot
+# protect anything.
+PUBLISHED_JWT_KEYS = frozenset({"artemis-cos-production-super-secret-key-change-in-prod"})
+MIN_JWT_KEY_LENGTH = 32
 
 
 class Settings(BaseSettings):
@@ -25,14 +38,15 @@ class Settings(BaseSettings):
     PORT: int = 8000
     DEBUG: bool = True
 
-    # Security & JWT Token Config
-    JWT_SECRET_KEY: str = "artemis-cos-production-super-secret-key-change-in-prod"
+    # Security & JWT Token Config. Required outside development; in
+    # development a random key is generated per process when unset.
+    JWT_SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
 
     # OTP Authentication Config
     OTP_EXPIRE_SECONDS: int = 300  # 5 minutes
-    DEV_MOCK_OTP: str = "123456"  # Bypass code for dev/test environments
+    DEV_MOCK_OTP: str = "123456"  # Bypass code, honoured only in DEVELOPMENT_ENVS
 
     # Docker Socket & Ephemeral Container Settings
     DOCKER_SOCKET_PATH: str = "unix://var/run/docker.sock"
@@ -67,6 +81,33 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         extra = "allow"
+
+    @property
+    def is_development(self) -> bool:
+        return self.APP_ENV.strip().lower() in DEVELOPMENT_ENVS
+
+    @property
+    def mock_otp_enabled(self) -> bool:
+        """The fixed bypass OTP signs anyone in, so only development uses it."""
+        return self.is_development and bool(self.DEV_MOCK_OTP)
+
+    @model_validator(mode="after")
+    def _require_a_real_signing_key(self) -> "Settings":
+        key = self.JWT_SECRET_KEY
+        if key and key not in PUBLISHED_JWT_KEYS and len(key) >= MIN_JWT_KEY_LENGTH:
+            return self
+        if not self.is_development:
+            raise ValueError(
+                f"JWT_SECRET_KEY must be set to a private random value of at least "
+                f"{MIN_JWT_KEY_LENGTH} characters when APP_ENV={self.APP_ENV!r} "
+                "(e.g. python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+            )
+        logger.warning(
+            "JWT_SECRET_KEY is unset or weak; using a random key for this process "
+            "(sessions end when it restarts)"
+        )
+        self.JWT_SECRET_KEY = secrets.token_urlsafe(48)
+        return self
 
 
 settings = Settings()
