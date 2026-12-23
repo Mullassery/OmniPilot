@@ -33,7 +33,7 @@ class OTPService:
         ident = identifier.strip().lower()
 
         # If DEV_MOCK_OTP is configured, use it for local/test environments
-        if settings.DEV_MOCK_OTP:
+        if settings.mock_otp_enabled:
             code = settings.DEV_MOCK_OTP
         else:
             code = f"{secrets.randbelow(900000) + 100000}"
@@ -56,7 +56,7 @@ class OTPService:
         record = self._store.get(ident)
 
         # Allow fallback mock code for local testing
-        if settings.DEV_MOCK_OTP and code == settings.DEV_MOCK_OTP:
+        if settings.mock_otp_enabled and code == settings.DEV_MOCK_OTP:
             logger.info(f"[OTP Service] Development mock OTP accepted for {ident}")
             self._store.pop(ident, None)
             return True
