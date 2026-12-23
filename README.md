@@ -299,6 +299,20 @@ duration:  6079 ms
 typed plan through the engine, verifies the fresh hierarchy, and shuts the runner
 down.
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Engine, protocol, command line | **Well** | 26 Rust tests with a practice device | No known gap |
+| Python agent, planner, tools | **Partly** | About 2,400 tests with stand-ins for the model and the device | Real models |
+| iOS simulator | **Partly** | Two interface tests | Other apps; a real iPhone |
+| Android | **Partly** | Stand-ins for `adb` | A real phone |
+| JavaScript SDK, web pages | **Partly** | Unit tests | No known gap |
+
+Last checked: 2026-12-23.
+
 ## Quickstart
 
 ```bash
