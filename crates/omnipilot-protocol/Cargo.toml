@@ -1,8 +1,10 @@
 [package]
 name = "omnipilot-protocol"
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
 description = "Versioned JSON-RPC device-adapter protocol for OmniPilot"
 
