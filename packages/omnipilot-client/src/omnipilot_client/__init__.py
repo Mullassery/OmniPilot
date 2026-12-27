@@ -23,7 +23,7 @@ from omnipilot_client.errors import (
 from omnipilot_client.models import Capabilities, Device, TaskHandle, TaskResult
 from omnipilot_client.transport import JsonTransport
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "ApiError",

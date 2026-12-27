@@ -1,5 +1,10 @@
 {
   "name": "artemis-showcase-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mullassery/OmniPilot.git",
+    "directory": "apps/showcase_ui"
+  },
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
