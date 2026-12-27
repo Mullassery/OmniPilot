@@ -36,8 +36,9 @@
 
 > **Alpha, built in public.** The Rust engine, CLI, MCP server, and verified mock
 > demo work today. The iOS demo app, XCUITest harness, and long-lived iOS adapter
-> pass on an iPhone 17 simulator. The Android adapter (ADB/UIAutomator) is in progress; physical-device runner,
-> and planner are the next milestones. This README is honest about that line.
+> pass on an iPhone 17 simulator. The Python agent drives Android through ADB, tested against stand-ins and not yet a
+> real phone. The Rust Android adapter is not implemented and says so when used. That, a physical-device
+> runner and the planner are the next milestones. This README is honest about that line.
 
 ## Why OmniPilot?
 
@@ -198,7 +199,7 @@ retry logic, cancellation, and evidence store.
 **Example:** build an Android UI Automator adapter that speaks the same NDJSON
 protocol, then reuse the existing engine and task schema.
 
-**Today:** mock and iOS are working; Android adapter scaffolding is in progress (ADB/UIAutomator). Needs the JDK,
+**Today:** mock and iOS are working; the Rust Android adapter handles sessions only, and observing or acting returns an error. Building it needs the JDK,
 Android SDK, `adb`, and an emulator.
 
 ### 8. Evidence-rich bug reports
@@ -502,7 +503,8 @@ for a runnable stdio client that executes the mock demo end to end.
 | iOS adapter | `ios-demo` and `run --platform ios` verified with evidence | Physical-device runner and broader action coverage |
 | MCP iOS adapter | Opt-in `mcp --ios --ios-device <udid>` verified with evidence | Packaging and client examples |
 | iOS device build | Compiles with signing disabled | Provisioned device runner |
-| Android | Planned | UI Automator adapter + `adb` lifecycle |
+| Android (Python agent) | ADB driver, tested against stand-ins | A run on a real phone |
+| Android (Rust adapter) | Not implemented; returns an error | UI Automator adapter + `adb` lifecycle |
 | Planner | Typed plans only | Natural-language planner with approval |
 
 The iOS adapter is real: it launches an XCUITest runner, speaks the versioned
@@ -571,7 +573,7 @@ traces/                    Runtime evidence and event logs (gitignored)
 - [x] JUnit XML report output for CLI tasks.
 - [x] Persistent task records and Markdown/JUnit/JSON report export.
 - [ ] Physical-device runner.
-- [ ] Android UI Automator adapter.
+- [ ] Android UI Automator adapter for the Rust engine (the Python ADB driver exists).
 - [ ] Natural-language planner with reviewable plans.
 - [ ] CI for Apple and Android, packaged releases, and client examples.
 

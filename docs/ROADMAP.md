@@ -16,7 +16,7 @@
 |---|---|---|---|
 | Android Rust adapter integration | P0 | In Progress | Wire `omnipilot-android` into CLI/runtime; align with core models. |
 | Android CLI path & tests | P0 | In Progress | Validate `--platform android` flows, ADB discovery. |
-| PyPI release | P0 | Ready | Bump version to 1.1.0, publish package. |
+| PyPI release | P0 | Done | 1.1.3 is on PyPI. |
 | Docs polish | P0 | In Progress | Update README/ROADMAP to reflect Android progress. |
 
 ### Next (30-90 days)

@@ -12,14 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! Android adapter backed by ADB/UIAutomator.
+//! Android adapter for the Rust runtime. **Not implemented yet.**
+//!
+//! Session handling works, but observing and acting return an error rather
+//! than a made-up screen or a false "executed". The working ADB driver is the
+//! Python one, `drivers/android/adb_driver.py`.
 
 use async_trait::async_trait;
-use chrono::Utc;
 use omnipilot_core::{
-    Action, ActionOutcome, ActionStatus, AdapterInfo, AdapterLimits, AppState, Bounds, Capability,
-    DeviceId, DeviceInfo, DeviceStatus, Element, ErrorCode, LogEntry, Observation, OmniError,
-    Platform, Screenshot, Size, SnapshotId, SupportLevel,
+    Action, ActionOutcome, AdapterInfo, AdapterLimits, Capability, DeviceId, DeviceInfo,
+    DeviceStatus, ErrorCode, LogEntry, Observation, OmniError, Platform, Size, SupportLevel,
 };
 use omnipilot_protocol::{
     ActParams, AdapterService, CancelParams, DeviceAdapter, InitializeParams, InitializeResult,
@@ -31,6 +33,17 @@ use tokio::process::Command;
 use tokio::sync::Mutex;
 
 const DEFAULT_TOKEN: &str = "omnipilot-android-token";
+
+const NOT_IMPLEMENTED: &str = "the Rust Android adapter cannot observe or control a device yet; \
+     use the Python ADB driver (drivers/android/adb_driver.py)";
+
+fn rpc_not_implemented() -> RpcError {
+    RpcError {
+        code: omnipilot_protocol::error::APPLICATION_ERROR,
+        message: NOT_IMPLEMENTED.to_string(),
+        data: None,
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct AndroidAdapterConfig {
@@ -54,7 +67,6 @@ struct AndroidState {
     initialized: bool,
     session_id: Option<omnipilot_core::SessionId>,
     logs: Vec<LogEntry>,
-    seq: u64,
 }
 
 #[derive(Clone)]
@@ -62,8 +74,8 @@ pub struct AndroidAdapter {
     state: Arc<Mutex<AndroidState>>,
     token: Arc<String>,
     device: DeviceInfo,
-    // ADB plumbing for the real-device path (roadmap); unused by the
-    // simulated adapter today.
+    // ADB plumbing for the real-device path (roadmap); unused
+    // until observe/act are implemented.
     #[allow(dead_code)]
     adb: String,
     #[allow(dead_code)]
@@ -161,13 +173,13 @@ impl AdapterService for AndroidAdapter {
             capabilities: vec![
                 Capability {
                     name: "observe.screenshot".to_string(),
-                    support: SupportLevel::Supported,
-                    note: None,
+                    support: SupportLevel::Unsupported,
+                    note: Some(NOT_IMPLEMENTED.to_string()),
                 },
                 Capability {
                     name: "observe.hierarchy".to_string(),
-                    support: SupportLevel::Supported,
-                    note: None,
+                    support: SupportLevel::Unsupported,
+                    note: Some(NOT_IMPLEMENTED.to_string()),
                 },
             ],
             limits,
@@ -175,74 +187,11 @@ impl AdapterService for AndroidAdapter {
     }
 
     async fn observe(&self, _params: ObserveParams) -> Result<Observation, RpcError> {
-        let mut state = self.state.lock().await;
-        if !state.initialized {
-            return Err(RpcError {
-                code: omnipilot_protocol::error::APPLICATION_ERROR,
-                message: "not initialized".to_string(),
-                data: None,
-            });
-        }
-        state.seq += 1;
-        let snapshot_id = SnapshotId::new();
-        let screenshot = Screenshot {
-            mime: "image/png".to_string(),
-            base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==".to_string(),
-            width: self.device.screen.width,
-            height: self.device.screen.height,
-            redacted: false,
-        };
-        let elements = vec![Element {
-            id: "root".to_string(),
-            parent_id: None,
-            role: "window".to_string(),
-            label: None,
-            value: None,
-            identifier: Some("android:id/content".to_string()),
-            text: None,
-            bounds: Bounds {
-                x: 0,
-                y: 0,
-                width: self.device.screen.width,
-                height: self.device.screen.height,
-            },
-            enabled: true,
-            focused: false,
-            clickable: false,
-        }];
-        let observation = Observation {
-            id: snapshot_id,
-            captured_at: Utc::now(),
-            platform: Platform::Android,
-            app: Some(AppState {
-                app_id: "com.android.launcher".to_string(),
-                activity: None,
-                foreground: true,
-            }),
-            screen: self.device.screen,
-            elements,
-            screenshot: Some(screenshot),
-            hierarchy_truncated: false,
-        };
-        Ok(observation)
+        Err(rpc_not_implemented())
     }
 
     async fn act(&self, _params: ActParams) -> Result<ActionOutcome, RpcError> {
-        let state = self.state.lock().await;
-        if !state.initialized {
-            return Err(RpcError {
-                code: omnipilot_protocol::error::APPLICATION_ERROR,
-                message: "not initialized".to_string(),
-                data: None,
-            });
-        }
-        drop(state);
-        Ok(ActionOutcome {
-            action_id: omnipilot_core::ActionId::new(),
-            status: ActionStatus::Executed,
-            message: "ok".to_string(),
-            observation: None,
-        })
+        Err(rpc_not_implemented())
     }
 
     async fn logs(&self, params: LogsParams) -> Result<LogsResult, RpcError> {
@@ -300,87 +249,29 @@ impl DeviceAdapter for AndroidAdapter {
         vec![
             Capability {
                 name: "observe.screenshot".to_string(),
-                support: SupportLevel::Supported,
-                note: None,
+                support: SupportLevel::Unsupported,
+                note: Some(NOT_IMPLEMENTED.to_string()),
             },
             Capability {
                 name: "observe.hierarchy".to_string(),
-                support: SupportLevel::Supported,
-                note: None,
+                support: SupportLevel::Unsupported,
+                note: Some(NOT_IMPLEMENTED.to_string()),
             },
         ]
     }
 
-    async fn observe(&self, include_screenshot: bool) -> Result<Observation, OmniError> {
-        let mut state = self.state.lock().await;
-        if !state.initialized {
-            return Err(OmniError::new(
-                ErrorCode::AdapterUnavailable,
-                "not initialized".to_string(),
-            ));
-        }
-        state.seq += 1;
-        let snapshot_id = SnapshotId::new();
-        let screenshot = if include_screenshot {
-            Some(Screenshot {
-                mime: "image/png".to_string(),
-                base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==".to_string(),
-                width: self.device.screen.width,
-                height: self.device.screen.height,
-                redacted: false,
-            })
-        } else {
-            None
-        };
-        let elements = vec![Element {
-            id: "root".to_string(),
-            parent_id: None,
-            role: "window".to_string(),
-            label: None,
-            value: None,
-            identifier: Some("android:id/content".to_string()),
-            text: None,
-            bounds: Bounds {
-                x: 0,
-                y: 0,
-                width: self.device.screen.width,
-                height: self.device.screen.height,
-            },
-            enabled: true,
-            focused: false,
-            clickable: false,
-        }];
-        Ok(Observation {
-            id: snapshot_id,
-            captured_at: Utc::now(),
-            platform: Platform::Android,
-            app: Some(AppState {
-                app_id: "com.android.launcher".to_string(),
-                activity: None,
-                foreground: true,
-            }),
-            screen: self.device.screen,
-            elements,
-            screenshot,
-            hierarchy_truncated: false,
-        })
+    async fn observe(&self, _include_screenshot: bool) -> Result<Observation, OmniError> {
+        Err(OmniError::new(
+            ErrorCode::UnsupportedAction,
+            NOT_IMPLEMENTED.to_string(),
+        ))
     }
 
     async fn execute(&self, _action: &Action) -> Result<ActionOutcome, OmniError> {
-        let state = self.state.lock().await;
-        if !state.initialized {
-            return Err(OmniError::new(
-                ErrorCode::AdapterUnavailable,
-                "not initialized".to_string(),
-            ));
-        }
-        drop(state);
-        Ok(ActionOutcome {
-            action_id: omnipilot_core::ActionId::new(),
-            status: ActionStatus::Executed,
-            message: "ok".to_string(),
-            observation: None,
-        })
+        Err(OmniError::new(
+            ErrorCode::UnsupportedAction,
+            NOT_IMPLEMENTED.to_string(),
+        ))
     }
 
     async fn logs(&self, limit: usize) -> Result<Vec<LogEntry>, OmniError> {
@@ -406,5 +297,27 @@ impl DeviceAdapter for AndroidAdapter {
         state.initialized = false;
         state.session_id = None;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn observe_fails_instead_of_inventing_a_screen() {
+        let adapter = AndroidAdapter::new();
+        let error = DeviceAdapter::observe(&adapter, true).await.unwrap_err();
+        assert_eq!(error.code, ErrorCode::UnsupportedAction);
+    }
+
+    #[tokio::test]
+    async fn no_capability_is_advertised_as_supported() {
+        let adapter = AndroidAdapter::new();
+        assert!(adapter
+            .capabilities()
+            .await
+            .iter()
+            .all(|c| c.support == SupportLevel::Unsupported));
     }
 }
