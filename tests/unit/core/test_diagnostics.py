@@ -225,6 +225,13 @@ async def test_readiness_engine_reuses_cache_until_forced():
 
 
 @pytest.mark.asyncio
+async def test_forced_refresh_within_one_clock_tick(monkeypatch):
+    """A coarse clock (Windows) can give the report and the request the same time."""
+    monkeypatch.setattr("omnipilot.core.diagnostics.engine.time.monotonic", lambda: 100.0)
+    await test_readiness_engine_reuses_cache_until_forced()
+
+
+@pytest.mark.asyncio
 async def test_invalidation_prevents_in_flight_report_from_becoming_shared_cache():
     engine = ReadinessEngine()
     result = ProbeResult(
@@ -306,6 +313,7 @@ async def test_submission_probe_fails_closed_when_lock_state_is_unknown(monkeypa
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("adb_on_path")
 async def test_submission_probe_falls_back_to_unlocked_device(monkeypatch):
     """When the first device is locked but a second device is unlocked, submission probe falls back."""
     probe = AdbDeviceProbe()

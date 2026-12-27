@@ -66,7 +66,7 @@ def configure_stdio_mode() -> None:
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    for name in ["artemis", __name__]:
+    for name in ["omnipilot", __name__]:
         log_instance = logging.getLogger(name)
         log_instance.setLevel(logging.DEBUG)
         log_instance.propagate = False

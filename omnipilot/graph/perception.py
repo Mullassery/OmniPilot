@@ -206,7 +206,7 @@ async def perception_node(state: State, ctx: ArtemisContext) -> dict:
     if ctx.data_engine:
         image_name = hashlib.sha256(latest_screenshot_bytes).hexdigest()
         screenshot_path = str(ctx.data_engine.get_image_path(image_name))
-        asyncio.create_task(
+        save_task = asyncio.create_task(
             asyncio.to_thread(
                 ctx.data_engine.get_or_create_image,
                 latest_screenshot_bytes,
@@ -214,6 +214,9 @@ async def perception_node(state: State, ctx: ArtemisContext) -> dict:
                 ocr_result=ocr_results,
             )
         )
+        # The engine waits for its pending tasks before it closes a session.
+        ctx.data_engine._pending_tasks.add(save_task)
+        save_task.add_done_callback(ctx.data_engine._on_background_task_done)
         logger.info(f"Offloaded perception data saving to background with image_name: {image_name}")
 
     # Return state update
