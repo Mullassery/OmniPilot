@@ -145,7 +145,7 @@ async def run_task(
 
     logging.basicConfig(level=logging.INFO, force=True)
     logging.getLogger("absl").setLevel(logging.WARNING)
-    logging.getLogger("artemis").setLevel(logging.INFO)
+    logging.getLogger("omnipilot").setLevel(logging.INFO)
 
     print(f"Starting task execution for Trace ID: {trace_id}")
     print(f"Goal: {task_desc}")

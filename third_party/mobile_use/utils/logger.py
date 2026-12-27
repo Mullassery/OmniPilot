@@ -52,7 +52,7 @@ class DataEngineHandler(logging.Handler):
             item = self._log_queue.get()
             if item is None:
                 break
-            engine_mod = sys.modules.get("artemis.data_engine.engine")
+            engine_mod = sys.modules.get("omnipilot.data_engine.engine")
             if engine_mod and getattr(engine_mod, "_CURRENT_DATA_ENGINE", None):
                 _CURRENT_DATA_ENGINE = engine_mod._CURRENT_DATA_ENGINE
                 if _CURRENT_DATA_ENGINE and _CURRENT_DATA_ENGINE.current_session_id:
@@ -71,7 +71,7 @@ class DataEngineHandler(logging.Handler):
             self._log_queue.task_done()
 
     def emit(self, record):
-        engine_mod = sys.modules.get("artemis.data_engine.engine")
+        engine_mod = sys.modules.get("omnipilot.data_engine.engine")
         if not engine_mod or not getattr(engine_mod, "_CURRENT_DATA_ENGINE", None):
             return
         _CURRENT_DATA_ENGINE = engine_mod._CURRENT_DATA_ENGINE

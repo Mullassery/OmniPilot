@@ -306,6 +306,7 @@ async def test_submission_probe_fails_closed_when_lock_state_is_unknown(monkeypa
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("adb_on_path")
 async def test_submission_probe_falls_back_to_unlocked_device(monkeypatch):
     """When the first device is locked but a second device is unlocked, submission probe falls back."""
     probe = AdbDeviceProbe()

@@ -1,5 +1,7 @@
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from omnipilot.runtime.awake_service import (
     AWAKE_STRATEGY_HEARTBEAT,
     AWAKE_STRATEGY_USB,
@@ -15,6 +17,7 @@ def completed(stdout="", returncode=0, stderr=""):
 
 @patch("omnipilot.runtime.awake_service.ScreenAwakeLease")
 @patch("omnipilot.runtime.awake_service.subprocess.run")
+@pytest.mark.usefixtures("adb_on_path")
 def test_usb_policy_is_primary_when_android_reports_it_active(mock_run, lease_type):
     mock_run.side_effect = [
         completed(),
@@ -39,6 +42,7 @@ def test_usb_policy_is_primary_when_android_reports_it_active(mock_run, lease_ty
 
 @patch("omnipilot.runtime.awake_service.ScreenAwakeLease")
 @patch("omnipilot.runtime.awake_service.subprocess.run")
+@pytest.mark.usefixtures("adb_on_path")
 def test_inactive_usb_policy_falls_back_to_effective_host_heartbeat(mock_run, _lease_type):
     mock_run.side_effect = [
         completed(),
