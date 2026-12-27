@@ -306,7 +306,7 @@ down.
 | Area | Tested | How | Not tested |
 |---|---|---|---|
 | Engine, protocol, command line | **Well** | 26 Rust tests with a practice device | No known gap |
-| Python agent, planner, tools | **Partly** | About 2,400 tests with stand-ins for the model and the device | Real models |
+| Python agent, planner, tools | **Partly** | About 2,500 tests with stand-ins for the model and the device | Real models |
 | iOS simulator | **Partly** | Two interface tests | Other apps; a real iPhone |
 | Android | **Partly** | Stand-ins for `adb` | A real phone |
 | JavaScript SDK, web pages | **Partly** | Unit tests | No known gap |
@@ -316,7 +316,7 @@ Last checked: 2026-12-23.
 ## Quickstart
 
 ```bash
-git clone ../OmniPilot
+git clone https://github.com/Mullassery/OmniPilot.git
 cd OmniPilot
 
 cargo build --release --workspace
@@ -357,6 +357,14 @@ instead of being queued to fail; if adb cannot be queried the task is admitted a
 ```bash
 uv sync --all-packages
 uv run omnipilot-admin --port 8000          # POST /api/run, GET /api/sessions/{id}, ...
+uv run pytest                               # needs no model key, adb or device
+```
+
+Or run the console in Docker. It has no sign-in, so publish it to your own machine only:
+
+```bash
+docker build -t omnipilot .
+docker run -p 127.0.0.1:8080:8080 omnipilot
 ```
 
 | Client | Install | Source |
