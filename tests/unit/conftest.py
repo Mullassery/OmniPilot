@@ -30,6 +30,12 @@ def no_real_credentials(monkeypatch):
     monkeypatch.setattr(settings, "GOOGLE_API_KEY", SecretStr("placeholder-for-tests"))
 
 
+@pytest.fixture(autouse=True)
+def plain_help_text(monkeypatch):
+    """Typer colours its help on GitHub Actions, which splits the option names."""
+    monkeypatch.setattr("typer.rich_utils.FORCE_TERMINAL", None)
+
+
 @pytest.fixture
 def adb_on_path(tmp_path, monkeypatch):
     """Put an ``adb`` that does nothing first on PATH.

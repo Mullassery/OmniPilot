@@ -44,10 +44,16 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+# The last five are for OpenCV, which cannot be imported without them.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     adb \
     curl \
     git \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxcb1 \
+    libxext6 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=wheel-builder /wheels/ /wheels/
