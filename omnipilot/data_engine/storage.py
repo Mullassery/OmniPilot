@@ -269,6 +269,19 @@ class StorageManager:
                 conn.execute("ALTER TABLE background_tasks ADD COLUMN logs TEXT")
             except sqlite3.OperationalError:
                 pass
+
+            # Opening a session reads its steps, then each step's traces.
+            # Without these, every one of those reads scans the whole history.
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_steps_session ON steps(session_id, step_number)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_traces_step ON traces(step_id, type, timestamp)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_traces_session "
+                "ON traces(session_id, type, timestamp)"
+            )
             conn.commit()
         logger.info(f"Database initialized at {self.db_path}")
 
