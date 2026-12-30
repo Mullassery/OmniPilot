@@ -28,3 +28,4 @@ export {
   type ConsentScenario,
   type DeliveryRecord,
 } from "./consent.ts";
+export * from "./engagement.ts";

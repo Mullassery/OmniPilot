@@ -310,8 +310,10 @@ down.
 | iOS simulator | **Partly** | Two interface tests | Other apps; a real iPhone |
 | Android | **Partly** | Stand-ins for `adb` | A real phone |
 | JavaScript SDK, web pages | **Partly** | Unit tests | No known gap |
+| Push scenarios | **Partly** | Unit tests, and all five once against a running PyOutreach, with stand-ins for OmniPilot, the phone and Apple | A real phone, Google's push service |
+| Identity scenarios | **Partly** | Unit tests with a stand-in for PyCustomerHub | A real phone |
 
-Last checked: 2026-12-23.
+Last checked: 2026-12-23; push and identity scenarios 2026-12-30.
 
 ## Quickstart
 
@@ -387,8 +389,8 @@ console.log(result.status, result.succeeded);
 ## Place in the Mullassery MarTech stack
 
 OmniPilot is the stack's **mobile journey verification** layer. It drives a real
-app and proves what happened on screen. It does not collect analytics, hold consent
-or read customer profiles. Those jobs belong to PyTagShield and PyCustomerHub.
+app and proves what happened on screen. It does not collect analytics, hold consent,
+resolve identities or send pushes. Those jobs belong to PyTagShield, PyCustomerHub and PyOutreach.
 The hand-off is:
 
 ```
@@ -401,7 +403,10 @@ proves both halves: OmniPilot verifies the on-device result, then the script che
 that the journey's events reached the test user's CDP profile. [`verify-consent-journeys.ts`](packages/omnipilot-client-js/examples/verify-consent-journeys.ts)
 does the same for consent: OmniPilot makes each choice in the app's consent banner, and
 PyTagShield's delivery log must show that denied or withdrawn purposes reached no
-destination. Product adapters for
+destination. [`verify-push-and-identity.ts`](packages/omnipilot-client-js/examples/verify-push-and-identity.ts)
+sends pushes from [PyOutreach](https://github.com/Mullassery/PyOutreach), looks at them and taps them on the
+phone, also with the connection gone, and checks that PyOutreach knows; and that what
+somebody did before signing in, or offline, reached their PyCustomerHub profile once. Product adapters for
 the stack-level integration live in
 [MullasseryEcosystem](https://github.com/Mullassery/Mullassery/blob/main/README.md).
 

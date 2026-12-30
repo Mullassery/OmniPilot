@@ -48,7 +48,7 @@ if (profileRes.status === 404) {
 }
 const profile = (await profileRes.json()) as { id: string };
 const eventsRes = await fetch(`${base}/profiles/${profile.id}/events`, { headers });
-const events = (await eventsRes.json()) as Array<{ schema?: { name?: string } }>;
-const settingsEvents = events.filter((e) => e.schema?.name?.includes("settings"));
+const events = (await eventsRes.json()) as Array<{ event_type: string }>;
+const settingsEvents = events.filter((e) => e.event_type.includes("settings"));
 console.log(`CDP profile ${profile.id}: ${events.length} events, ${settingsEvents.length} settings events`);
 process.exit(settingsEvents.length > 0 ? 0 : 3);

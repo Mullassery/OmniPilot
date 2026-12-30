@@ -86,6 +86,50 @@ have. The scenario goals assume the demo app's wording. Adapt `goal` and
 destination does with an event is outside it.
 [`examples/verify-consent-journeys.ts`](examples/verify-consent-journeys.ts) runs all four.
 
+### Push notifications
+
+`PUSH_SCENARIOS` check on a real phone what no server can see: that a push from
+[PyOutreach](https://github.com/Mullassery/PyOutreach) appears once, that a tap
+opens the app, and that both are reported.
+
+| Scenario | What happens | What PyOutreach must know |
+| --- | --- | --- |
+| `shown` | It appears, nobody touches it | Shown, not tapped |
+| `tapped` | It is tapped | Shown and tapped |
+| `sent_while_offline` | The phone is in airplane mode when it is sent | Shown, once it is back |
+| `tapped_while_offline` | The connection is gone when it is tapped | Shown and tapped, reported later |
+| `signed_out` | Somebody signed out on this phone | Nothing: it must not appear |
+
+```ts
+import { OmniPilotClient, PUSH_SCENARIOS, runPushScenario } from "@omnipilot/client";
+
+const result = await runPushScenario(new OmniPilotClient(), PUSH_SCENARIOS[1], {
+  pyoutreachUrl: "http://127.0.0.1:8088",
+  apiKey: process.env.PYOUTREACH_API_KEY!,
+  customerId: "qa-1",
+  eventType: "qa.push",          // starts a published journey that sends the push
+  eventData: { n: "4711" },
+  title: "Tea 4711",
+});
+console.log(result.passed, result.problems, result.missed);
+```
+
+`missed` names the phones the push service has not taken it for. The iOS
+simulator has no airplane mode, so the two offline scenarios need a real phone
+or an Android emulator.
+
+### Whose events are they?
+
+`IDENTITY_SCENARIOS` check the app's PyCustomerHub SDK: what somebody did before
+signing in is theirs afterwards, what was done offline arrives once, and what
+the next person does after a sign-out is not theirs. `runIdentityScenario` has
+OmniPilot do it, then counts the events on the test user's profile. As with
+consent, the goals assume the demo app's wording and its `product_viewed` event.
+
+[`examples/verify-push-and-identity.ts`](examples/verify-push-and-identity.ts)
+runs both. OmniPilot decides neither who gets a push nor who somebody is: it
+only compares the phone with what the owner of each fact says.
+
 ## Development
 
 ```bash
