@@ -93,7 +93,7 @@ playground/backend_manager/
 | :--- | :--- | :--- |
 | `PORT` | `8000` | HTTP port to listen on |
 | `APP_ENV` | `development` | Environment mode (`development` / `production`) |
-| `JWT_SECRET_KEY` | `artemis-...` | Secret key for signing JWT session tokens |
+| `JWT_SECRET_KEY` | none | Secret key for signing JWT session tokens. Required (32+ random characters) unless `APP_ENV` is `development`, `dev`, `local` or `test`, where a per-process random key is used if unset |
 | `DOCKER_SOCKET_PATH` | `unix://var/run/docker.sock` | Path to host Docker daemon socket |
 | `DOCKER_NETWORK` | `artemis-net` | Shared bridge network for dynamic container routing |
 | `ARTEMIS_IMAGE` | `artemis:latest` | Docker image to spawn for Artemis instances |
